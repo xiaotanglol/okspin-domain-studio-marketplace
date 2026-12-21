@@ -1,0 +1,20 @@
+{
+  "name": "okspin-domain-studio",
+  "interface": {
+    "displayName": "Domain Studio 插件"
+  },
+  "plugins": [
+    {
+      "name": "okspin-domain-studio",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

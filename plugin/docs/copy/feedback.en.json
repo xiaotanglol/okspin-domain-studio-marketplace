@@ -1,0 +1,72 @@
+{
+  "standard": {
+    "email": "Email Address",
+    "emailHint": "Enter your email address",
+    "issue": "Describe Your Issue",
+    "issueHint": "Tell us more about your problem",
+    "invalid": "Enter a valid email address.",
+    "required": "Please describe your issue.",
+    "error": "We couldn’t send your message. Please try again.",
+    "sending": "Sending…",
+    "close": "Close",
+    "other": "Other",
+    "welcome": "Welcome! Our customer support team is here to help you.",
+    "guide": "Please select a topic below so we can assist you better.",
+    "topics": [
+      [
+        "Missing Reward: Why hasn’t my prize arrived yet?",
+        "Check the delivery status and deadline in My Prizes. If the deadline has passed, contact support with the event name and date. Open My Prizes, select your item and follow the claim instructions before the deadline."
+      ],
+      [
+        "How to Play: How does this event work?",
+        "Open Activity Rules to check eligibility, available attempts and how to participate."
+      ],
+      [
+        "Winning Chances: What are the odds of winning a prize?",
+        "See the probability listed beside each item in Activity Rules."
+      ],
+      [
+        "Is This Real? How can I verify this event?",
+        "Check the event address and organizer against their official channels. Never send passwords or verification codes."
+      ]
+    ],
+    "submit": "Submit Feedback",
+    "footer": "Need more help? Our support team is here to assist you.",
+    "success": "Your feedback has been received. Thank you!"
+  },
+  "custom": {
+    "email": "Contact Email",
+    "emailHint": "Provide your email address",
+    "issue": "How Can We Help?",
+    "issueHint": "Share the details of your question",
+    "invalid": "Check your contact email.",
+    "required": "Tell us what you need help with.",
+    "error": "Unable to send this request. Try again.",
+    "sending": "Sending…",
+    "close": "Close",
+    "other": "Other",
+    "welcome": "Hello! We’re here to make your experience smoother.",
+    "guide": "Choose the topic that best matches your question.",
+    "topics": [
+      [
+        "Delivery Status: Why hasn’t my item arrived yet?",
+        "Check the delivery instructions and time frame. If it’s overdue, send us the activity name and date. Check your coupon’s expiry date and follow the redemption steps on its details page."
+      ],
+      [
+        "Participation Guide: How can I take part?",
+        "Read the activity rules for eligibility and the steps to follow."
+      ],
+      [
+        "Selection Process: How are the results determined?",
+        "See the activity rules for the selection process and rates."
+      ],
+      [
+        "Activity Verification: How can I check the event details?",
+        "Compare the page address and organizer with official sources. Keep passwords and security codes private."
+      ]
+    ],
+    "submit": "Send Request",
+    "footer": "Still have questions? We’re always happy to help.",
+    "success": "Your request has been submitted successfully."
+  }
+}

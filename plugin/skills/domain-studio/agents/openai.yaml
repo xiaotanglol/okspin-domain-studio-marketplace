@@ -1,0 +1,4 @@
+interface:
+  display_name: "域名制作画布"
+  short_description: "确认域名需求，逐页原创制作 UI 与 EC 并回填预览"
+  default_prompt: "使用 $domain-studio 打开域名制作画布。"

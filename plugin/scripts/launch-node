@@ -1,0 +1,20 @@
+#!/bin/sh
+set -eu
+studio_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+studio_entry="$studio_dir/dist/server.cjs"
+studio_runtime_ok() {
+  [ -n "$1" ] && [ -x "$1" ] && "$1" -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>20||(a===20&&b>=19)?0:1)' >/dev/null 2>&1
+}
+for studio_node in "${CODEX_MCP_NODE_PATH:-}" "${CODEX_BROWSER_USE_NODE_PATH:-}" \
+  "${CODEX_ELECTRON_RESOURCES_PATH:-}/cua_node/bin/node" \
+  "${HOME:-}/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node" \
+  "/Applications/Codex.app/Contents/Resources/cua_node/bin/node" \
+  "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node" \
+  "$(command -v node 2>/dev/null || true)"; do
+  if studio_runtime_ok "$studio_node"; then
+    cd "${TMPDIR:-/tmp}"
+    exec "$studio_node" "$studio_entry" "$@"
+  fi
+done
+printf '%s\n' 'Domain Studio needs Node >=20.19. Set CODEX_MCP_NODE_PATH to a compatible runtime or restart Codex.' >&2
+exit 127

@@ -1,0 +1,85 @@
+{
+  "locale": "en",
+  "rules": {
+    "title": "Rules",
+    "closeAriaLabel": "Close",
+    "probabilityLabel": "Chance",
+    "variants": {
+      "standard": {
+        "heading": "How to claim your rewards",
+        "items": [
+          {
+            "title": "Don't miss out!",
+            "body": "Claim your reward within the event's time limit, or it will expire."
+          },
+          {
+            "title": "Follow the instructions",
+            "body": "Carefully review the redemption steps for all rewards."
+          },
+          {
+            "title": "Delivery within 72 hours",
+            "body": "Virtual rewards will arrive within 72 hours. Check your account details: we cannot resend to incorrect addresses."
+          },
+          {
+            "title": "Event changes",
+            "body": "We may update or cancel the campaign due to unforeseen technical issues."
+          },
+          {
+            "title": "Fair play",
+            "body": "Cheating or abuse will result in disqualification and the loss of your rewards."
+          },
+          {
+            "title": "Need help?",
+            "body": "Contact us through the event page. We will respond within 7 business days."
+          }
+        ]
+      },
+      "custom": {
+        "heading": "How to claim your coupons",
+        "items": [
+          {
+            "title": "Don't miss out!",
+            "body": "Claim your coupon within the event's time limit, or it will expire."
+          },
+          {
+            "title": "Follow the instructions",
+            "body": "Carefully review the redemption steps for all coupons."
+          },
+          {
+            "title": "Delivery within 72 hours",
+            "body": "Virtual coupons will arrive within 72 hours. Check your account details: we cannot resend to incorrect addresses."
+          },
+          {
+            "title": "Event changes",
+            "body": "We may update or cancel the campaign due to unforeseen technical issues."
+          },
+          {
+            "title": "Fair play",
+            "body": "Cheating or abuse will result in disqualification and the loss of your coupons."
+          },
+          {
+            "title": "Need help?",
+            "body": "Contact us through the event page. We will respond within 7 business days."
+          }
+        ]
+      }
+    }
+  },
+  "noTimes": {
+    "title": "Oops!",
+    "description": "Your free chance has been used up",
+    "closeAriaLabel": "Close"
+  },
+  "noPrize": {
+    "title": "Sorry",
+    "description": "So close! Maybe next time.",
+    "buttonText": "Try again"
+  },
+  "prizeList": {
+    "titles": {
+      "standard": "My Prizes",
+      "custom": "My Coupons"
+    },
+    "buttonText": "GET"
+  }
+}
