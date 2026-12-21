@@ -2,10 +2,11 @@
 
 ## 安装插件
 
-已安装 Codex CLI、Git 和 Node.js 22 的用户，打开终端复制运行以下一行。无需下载源码或安装项目依赖。
+已安装 Codex CLI、Git 和 Node.js 22 的用户，打开终端复制运行以下两行。无需下载源码或安装项目依赖。
 
 ```sh
-codex plugin add okspin-domain-studio --marketplace https://github.com/xiaotanglol/okspin-domain-studio-marketplace.git
+codex plugin marketplace add https://github.com/xiaotanglol/okspin-domain-studio-marketplace.git
+codex plugin add okspin-domain-studio@okspin-domain-studio
 ```
 
 安装成功后重启 Codex，在新对话中输入 **打开域名制作画布**。首次打开项目列表为空时，可以先体验示例项目。
@@ -20,3 +21,4 @@ codex plugin add okspin-domain-studio --marketplace https://github.com/xiaotangl
 - 插件提供域名 UI、EC 与 Loader 工作台。项目数据保存在本机。制作时会调用本机 Codex、读取参考站点、写入工作区并运行构建与浏览器检查。
 - 公开包使用占位地址。公司仓库、预览素材和发布服务需要管理员另行提供内部配置，并授予相应访问权限。安装插件本身不会发布业务项目。
 - 已安装开发版时，先在插件管理中停用同名开发版，避免服务重复注册。不要删除项目数据。
+
