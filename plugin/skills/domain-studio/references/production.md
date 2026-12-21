@@ -50,7 +50,7 @@
 
 ### 线上 EC 预览
 按 okspin-v3-ec 规范制作 EC。公共组件路径严格匹配远端 Git 大小写，使用 @/components/EcVideo/index.vue。
-从发布弹窗或 EC 预览菜单打开、复制线上链接。使用部署时 build.json 的准确模板名，保留大小写。每次操作生成 https://cdn.example.invalid/tml/<name>.html?v=<毫秒时间戳>#<编码 JSON>，jsv 与 v 相同，携带 icon、ec、app 示例参数。与本地预览隔离。访问 CDN 不能证明当前版本已上线。
+从发布弹窗或 EC 预览菜单打开、复制线上链接。使用部署时 build.json 的准确模板名，保留大小写。每次操作生成 https://<配置的 CDN>/tml/<name>.html?v=<毫秒时间戳>#<编码 JSON>，jsv 与 v 相同，携带 icon、ec、app 示例参数。与本地预览隔离。访问 CDN 不能证明当前版本已上线。
 
 ## 视觉风格与配色策略
 

@@ -22,103 +22,11 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// src/server/ec-preview.json
-var ec_preview_default = {
-  icon: "https://preview.invalid/icon",
-  ec: {
-    id: 23,
-    img: "https://preview.invalid/image",
-    link: "https://preview.invalid/action",
-    title: "EcTitle",
-    subtitles: [
-      "sub title part 1",
-      "sub title part 2"
-    ],
-    descns: [
-      "Description Part 1",
-      "Description Part 2"
-    ]
-  },
-  app: {
-    rating: 4.8,
-    rcount: "5000+",
-    size: "7.8",
-    dls: "5,000,000+",
-    age: "18"
-  }
-};
+// src/server/business-defaults.json
+var business_defaults_default = { gitHost: "", group: "", loader: "", cdnHost: "", icon: "", image: "", action: "", online: "" };
 
-// src/server/ec-preview.ts
-var ecHash = encodeURIComponent(JSON.stringify(ec_preview_default));
-var guard = `
-let studioTipTimer;
-EndCard.click = async (_, code) => {
-  const info = await EndCard.ready();
-  const target = info?.ec?.link;
-  const tip = document.createElement('div');
-  tip.id = 'studio-ec-click';
-  tip.setAttribute('role','status');
-  tip.style.cssText='position:fixed;z-index:2147483647;left:5%;width:90%;box-sizing:border-box;bottom:19%;background:#17253bf5;color:white;padding:13px 16px;border-radius:12px;font:600 14px/1.5 system-ui,sans-serif;box-shadow:0 5px 20px #17253b26;pointer-events:none;text-align:left';
-  tip.textContent = target ? '\u9884\u89C8\u8DF3\u8F6C \xB7 \u5DF2\u963B\u6B62\u4E0B\u8F7D' : '\u672A\u914D\u7F6E\u8DF3\u8F6C\u5730\u5740';
-  if (target) {
-    const address = document.createElement('div');
-    address.style.cssText='font:12px/1.45 system-ui,sans-serif;color:#d9e5ff;overflow-wrap:anywhere;margin-top:4px';
-    address.textContent = code ? target + '?code=' + code : target;
-    tip.append(address);
-  }
-  clearTimeout(studioTipTimer);
-  document.getElementById(tip.id)?.remove();
-  document.body.append(tip);
-  studioTipTimer = setTimeout(()=>tip.remove(),3500);
-};
-// A click inside the nested Vite frame cannot bubble to the canvas card.
-document.addEventListener('click',event=>{
-  if (parent !== window && event.isTrusted) parent.postMessage({type:'domain-studio-core',page:'ec',status:'ec-select'},'*');
-},true);
-// Report the supplied product image separately from SDK startup. Keep the
-// original hash and let the real component issue the only image request.
-const productImage = data?.ec?.img;
-const reportMedia = status => parent.postMessage({type:'domain-studio-core',status,page:'ec'},'*');
-const checkImage = event => {
-  if(event.target instanceof HTMLImageElement && event.target.src===productImage)
-    reportMedia(event.type==='load'?'media-ready':'media-error');
-};
-document.addEventListener('load',checkImage,true);
-document.addEventListener('error',checkImage,true);
-setTimeout(()=>{
-  if(Array.from(document.images).some(img=>img.src===productImage && !img.complete))reportMedia('media-loading');
-},2200);
-const mounted = setInterval(()=>{
-  if(document.querySelector('#app > *')){
-    clearInterval(mounted);
-    parent.postMessage({type:'domain-studio-core',status:'ready',page:'ec'},'*');
-  }
-},100);
-`;
-var ecServer = `
-import { createServer } from 'vite';
-const server=await createServer({
-  cacheDir:'node_modules/.vite-domain-studio-'+process.env.dir,
-  server:{host:'127.0.0.1',port:16173,strictPort:false,open:false},
-  plugins:[{
-    name:'studio-ec-preview',enforce:'pre',
-    transform(code,id){
-      if(!id.split('?')[0].replaceAll('\\\\','/').endsWith('/normal/tml/js/hdec.js'))return;
-      if(!code.includes('win.EndCard = EndCard;'))throw Error('\u672A\u8BC6\u522B core EndCard \u63A5\u53E3');
-      return code.replace('win.EndCard = EndCard;',()=>${JSON.stringify(guard)}+'win.EndCard = EndCard;');
-    },
-    transformIndexHtml:{order:'post',handler(html){
-      // Fill a bare local URL before the SDK reads location.hash. Preserve supplied campaigns.
-      const boot = '<script>if(!location.hash)history.replaceState(null,"","#${ecHash}")</script>';
-      return html.replace('<head>', '<head>'+boot)
-                 .replace('/tml/js/hdec.min.js?v=', '/normal/tml/js/hdec.js')
-                 .replace('type="module" async src=', 'type="module" src=');
-    }}
-  }]
-});
-await server.listen();
-server.printUrls();
-`;
+// src/shared/business.ts
+var bundled = business_defaults_default.gitHost ? business_defaults_default : void 0;
 
 // src/server/domain-host.ts
 var import_node_fs = require("node:fs");
