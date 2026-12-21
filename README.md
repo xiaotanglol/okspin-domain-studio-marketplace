@@ -1,24 +1,42 @@
-# OKSpin Domain Studio · 0.2.0
+# OKSpin Domain Studio · 0.3.0
 
-## 安装插件
+## 已安装用户直接更新
 
-已安装 Codex CLI、Git 和 Node.js 22 的用户，打开终端复制运行以下两行。无需下载源码或安装项目依赖。
+如果之前通过本仓库的 GitHub 链接安装，请先保存工作，等正在制作或发布的任务结束。把下面这句话发给 Codex 即可。
+
+> 请执行 `codex plugin marketplace upgrade okspin-domain-studio` 更新 Domain Studio，检查已安装版本是否为 0.3.0 或更高。保留项目和配置，无需卸载。
+
+也可以在终端自行运行同一条命令。
+
+```sh
+codex plugin marketplace upgrade okspin-domain-studio
+```
+
+更新完成后重启 Codex，输入 **打开 Domain Studio 工作台**。左侧出现 **环境检测与修复** 即可使用新版配置功能。项目保存在本机，更新时无需删除项目文件。
+
+- 如果旧版通过脚本直接修改了插件缓存，请提前从管理员处领取 `domain-studio.config.json`，放入当前用户的 Downloads 文件夹。旧缓存会随更新替换，首次启动新版后点一次 **一键配置工作环境**。新版会将验证过的配置保存在用户数据目录。
+- 如果提示找不到插件市场，或之前安装的是本地开发版、ZIP 版，请先用下方 GitHub 链接添加正式市场。停用同名开发版，避免重复加载。
+- 若命令提示不支持 `upgrade`，请先更新 Codex CLI。遇到网络错误，请确认当前电脑可以通过 Git 访问 GitHub 后重试。
+
+## 首次安装
+
+已安装 Codex CLI、Git 和 Node.js 22.12 或更高版本的用户，可以把以下内容发给 Codex。
+
+> 请从 https://github.com/xiaotanglol/okspin-domain-studio-marketplace.git 安装 okspin-domain-studio 插件，检查 Node.js、Git 和插件服务是否可用。
+
+手动安装时依次运行以下两行。
 
 ```sh
 codex plugin marketplace add https://github.com/xiaotanglol/okspin-domain-studio-marketplace.git
 codex plugin add okspin-domain-studio@okspin-domain-studio
 ```
 
-安装成功后重启 Codex，在新对话中输入 **打开域名制作画布**。首次打开项目列表为空时，可以先体验示例项目。
+重启 Codex，打开工作台，选择 **配置工作环境 → 一键配置工作环境**。请先连接公司网络并完成个人账号授权。首次打开时可以体验示例项目。
 
-也可将以下内容直接发给 Codex，按客户端提示授权安装。
+## 0.3.0 更新记录
 
-> 请从 https://github.com/xiaotanglol/okspin-domain-studio-marketplace.git 安装 okspin-domain-studio 插件，检查 Node.js 与 Git 是否可用，并验证插件服务启动。
+- 增加 13 项环境检查，支持查看进度、后台运行和单项重试。
+- 自动查找 Core 和 Loader，按需克隆仓库、安装依赖并验证浏览器。
+- 业务配置独立保存，支持管理员下发或从本机导入。公开插件包不含公司配置文件。
 
-## 环境与权限
-
-- 终端运行 node -v、git --version、codex plugin add --help 检查环境。找不到 plugin 命令时请先更新 Codex CLI。
-- 插件提供域名 UI、EC 与 Loader 工作台。项目数据保存在本机。制作时会调用本机 Codex、读取参考站点、写入工作区并运行构建与浏览器检查。
-- 公开包使用占位地址。公司仓库、预览素材和发布服务需要管理员另行提供内部配置，并授予相应访问权限。安装插件本身不会发布业务项目。
-- 已安装开发版时，先在插件管理中停用同名开发版，避免服务重复注册。不要删除项目数据。
-
+配置过程会使用本机 Codex、Git 和浏览器。仓库检查只验证读取权限，提交及正式发布仍需人工确认。详见[环境配置与故障处理](plugin/docs/ENVIRONMENT.md)。
