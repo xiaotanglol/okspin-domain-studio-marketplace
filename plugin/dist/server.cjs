@@ -3398,8 +3398,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path33) {
-      let input2 = path33;
+    function removeDotSegments(path34) {
+      let input2 = path34;
       const output2 = [];
       let nextSlash = -1;
       let len = 0;
@@ -3473,11 +3473,11 @@ var require_utils = __commonJS({
       }
       return output2.join("");
     }
-    function removeDotSegmentsRelative(path33) {
-      if (path33 === "" || path33[0] === "/") {
-        return removeDotSegments(path33);
+    function removeDotSegmentsRelative(path34) {
+      if (path34 === "" || path34[0] === "/") {
+        return removeDotSegments(path34);
       }
-      const segments = path33.split("/");
+      const segments = path34.split("/");
       const last = segments.length - 1;
       const output2 = [];
       let trailingDirectory = false;
@@ -3840,57 +3840,57 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path33 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path33 && path33 !== "/" ? path33 : void 0;
+        const path34 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path34 && path34 !== "/" ? path34 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
       wsComponent.fragment = void 0;
       return wsComponent;
     }
-    function urnParse(urnComponent, options2) {
+    function urnParse(urnComponent, options3) {
       if (!urnComponent.path) {
         urnComponent.error = "URN can not be parsed";
         return urnComponent;
       }
       const matches = urnComponent.path.match(URN_REG);
       if (matches && matches[0] === urnComponent.path) {
-        const scheme = options2.scheme || urnComponent.scheme || "urn";
+        const scheme = options3.scheme || urnComponent.scheme || "urn";
         urnComponent.nid = matches[1].toLowerCase();
         urnComponent.nss = matches[2];
-        const urnScheme = `${scheme}:${options2.nid || urnComponent.nid}`;
+        const urnScheme = `${scheme}:${options3.nid || urnComponent.nid}`;
         const schemeHandler = getSchemeHandler(urnScheme);
         urnComponent.path = void 0;
         if (schemeHandler) {
-          urnComponent = schemeHandler.parse(urnComponent, options2);
+          urnComponent = schemeHandler.parse(urnComponent, options3);
         }
       } else {
         urnComponent.error = urnComponent.error || "URN can not be parsed.";
       }
       return urnComponent;
     }
-    function urnSerialize(urnComponent, options2) {
+    function urnSerialize(urnComponent, options3) {
       if (urnComponent.nid === void 0) {
         throw new Error("URN without nid cannot be serialized");
       }
-      const scheme = options2.scheme || urnComponent.scheme || "urn";
+      const scheme = options3.scheme || urnComponent.scheme || "urn";
       const nid = urnComponent.nid.toLowerCase();
-      const urnScheme = `${scheme}:${options2.nid || nid}`;
+      const urnScheme = `${scheme}:${options3.nid || nid}`;
       const schemeHandler = getSchemeHandler(urnScheme);
       if (schemeHandler) {
-        urnComponent = schemeHandler.serialize(urnComponent, options2);
+        urnComponent = schemeHandler.serialize(urnComponent, options3);
       }
       const uriComponent = urnComponent;
       const nss = urnComponent.nss;
-      uriComponent.path = `${nid || options2.nid}:${nss}`;
-      options2.skipEscape = true;
+      uriComponent.path = `${nid || options3.nid}:${nss}`;
+      options3.skipEscape = true;
       return uriComponent;
     }
-    function urnuuidParse(urnComponent, options2) {
+    function urnuuidParse(urnComponent, options3) {
       const uuidComponent = urnComponent;
       uuidComponent.uuid = uuidComponent.nss;
       uuidComponent.nss = void 0;
-      if (!options2.tolerant && (!uuidComponent.uuid || !isUUID(uuidComponent.uuid))) {
+      if (!options3.tolerant && (!uuidComponent.uuid || !isUUID(uuidComponent.uuid))) {
         uuidComponent.error = uuidComponent.error || "UUID is not valid.";
       }
       return uuidComponent;
@@ -4001,18 +4001,18 @@ var require_fast_uri = __commonJS({
       }
       return stringScheme;
     }
-    function normalize(uri, options2) {
+    function normalize(uri, options3) {
       if (typeof uri === "string") {
         uri = /** @type {T} */
-        normalizeString(uri, options2);
+        normalizeString(uri, options3);
       } else if (typeof uri === "object") {
         uri = /** @type {T} */
-        parse3(serialize(uri, options2), options2);
+        parse3(serialize(uri, options3), options3);
       }
       return uri;
     }
-    function resolve(baseURI, relativeURI, options2) {
-      const schemelessOptions = options2 ? Object.assign({ scheme: "null" }, options2) : { scheme: "null" };
+    function resolve(baseURI, relativeURI, options3) {
+      const schemelessOptions = options3 ? Object.assign({ scheme: "null" }, options3) : { scheme: "null" };
       const {
         parsed: baseParsed,
         malformedAuthorityOrPort: baseMalformed,
@@ -4033,13 +4033,13 @@ var require_fast_uri = __commonJS({
         throw new Error(baseParsed.error || relativeParsed.error || "URI is malformed.");
       }
       const resolved = resolveComponent(baseParsed, relativeParsed, schemelessOptions, true);
-      const resolvedSchemeHandler = getSchemeHandler(options2 && options2.scheme || resolved.scheme);
+      const resolvedSchemeHandler = getSchemeHandler(options3 && options3.scheme || resolved.scheme);
       const resolvedHost = resolved.host;
       const resolvedHostIsIP = resolvedHost !== void 0 && resolvedHost !== "" && (isIPv42(resolvedHost) || normalizeIPv6(resolvedHost).isIPV6);
-      if (hasForbiddenDomainHost(resolved, options2 || {}, resolvedSchemeHandler, resolvedHostIsIP)) {
+      if (hasForbiddenDomainHost(resolved, options3 || {}, resolvedSchemeHandler, resolvedHostIsIP)) {
         throw new Error(MALFORMED_HOST_ERROR);
       }
-      canonicalizeHost(resolved, options2 || {}, resolvedSchemeHandler, resolvedHostIsIP);
+      canonicalizeHost(resolved, options3 || {}, resolvedSchemeHandler, resolvedHostIsIP);
       const encodedASCIIHost = resolvedHost && resolvedHost.indexOf("%") !== -1 && !new RegExp("\\P{ASCII}", "u").test(resolvedHost);
       if (resolved.error && !encodedASCIIHost) {
         throw new Error(resolved.error);
@@ -4047,14 +4047,14 @@ var require_fast_uri = __commonJS({
       schemelessOptions.skipEscape = true;
       return serialize(resolved, schemelessOptions);
     }
-    function resolveComponent(base, relative, options2, skipNormalization) {
+    function resolveComponent(base, relative, options3, skipNormalization) {
       const target = {};
       if (!skipNormalization) {
-        base = parse3(serialize(base, options2), options2);
-        relative = parse3(serialize(relative, options2), options2);
+        base = parse3(serialize(base, options3), options3);
+        relative = parse3(serialize(relative, options3), options3);
       }
-      options2 = options2 || {};
-      if (!options2.tolerant && relative.scheme) {
+      options3 = options3 || {};
+      if (!options3.tolerant && relative.scheme) {
         target.scheme = relative.scheme;
         target.userinfo = relative.userinfo;
         target.host = relative.host;
@@ -4101,9 +4101,9 @@ var require_fast_uri = __commonJS({
       target.fragment = relative.fragment;
       return target;
     }
-    function equal(uriA, uriB, options2) {
-      const normalizedA = normalizeComparableURI(uriA, options2);
-      const normalizedB = normalizeComparableURI(uriB, options2);
+    function equal(uriA, uriB, options3) {
+      const normalizedA = normalizeComparableURI(uriA, options3);
+      const normalizedB = normalizeComparableURI(uriB, options3);
       return normalizedA !== void 0 && normalizedB !== void 0 && normalizedA === normalizedB;
     }
     function serialize(cmpts, opts) {
@@ -4123,30 +4123,30 @@ var require_fast_uri = __commonJS({
         secure: cmpts.secure,
         error: ""
       };
-      const options2 = Object.assign({}, opts);
+      const options3 = Object.assign({}, opts);
       const uriTokens = [];
       if (component.scheme) {
         component.scheme = validateScheme(component.scheme);
       }
-      const schemeHandler = getSchemeHandler(options2.scheme || component.scheme);
-      if (schemeHandler && schemeHandler.serialize) schemeHandler.serialize(component, options2);
+      const schemeHandler = getSchemeHandler(options3.scheme || component.scheme);
+      if (schemeHandler && schemeHandler.serialize) schemeHandler.serialize(component, options3);
       const hasAuthority = component.userinfo !== void 0 || component.host !== void 0 || component.port !== void 0;
-      const schemelessReference = (component.scheme === void 0 || options2.reference === "suffix") && !hasAuthority;
-      const pathNoScheme = !options2.skipEscape && schemelessReference;
+      const schemelessReference = (component.scheme === void 0 || options3.reference === "suffix") && !hasAuthority;
+      const pathNoScheme = !options3.skipEscape && schemelessReference;
       if (component.path !== void 0) {
-        if (!options2.skipEscape) {
+        if (!options3.skipEscape) {
           component.path = serializePathEncoding(component.path, pathNoScheme);
         } else {
           component.path = normalizePercentEncoding(component.path);
         }
       }
-      if (options2.reference !== "suffix" && component.scheme) {
+      if (options3.reference !== "suffix" && component.scheme) {
         component.scheme = validateScheme(component.scheme);
         uriTokens.push(component.scheme, ":");
       }
       const authority = recomposeAuthority(component);
       if (authority !== void 0) {
-        if (options2.reference !== "suffix") {
+        if (options3.reference !== "suffix") {
           uriTokens.push("//");
         }
         uriTokens.push(authority);
@@ -4156,7 +4156,7 @@ var require_fast_uri = __commonJS({
       }
       if (component.path !== void 0) {
         let s = component.path;
-        if (!options2.absolutePath && (!schemeHandler || !schemeHandler.absolutePath)) {
+        if (!options3.absolutePath && (!schemeHandler || !schemeHandler.absolutePath)) {
           s = schemelessReference && s[0] !== "/" ? removeDotSegmentsRelative(s) : removeDotSegments(s);
         }
         if (schemelessReference) {
@@ -4205,12 +4205,12 @@ var require_fast_uri = __commonJS({
       const host = matches[4];
       return hasMalformedPercentEncoding(matches[3]) || host !== void 0 && !isIPLiteral(host) && hasMalformedPercentEncoding(host) || hasMalformedPercentEncoding(matches[6]) || hasMalformedPercentEncoding(matches[7]) || hasMalformedPercentEncoding(matches[8]);
     }
-    function canonicalizeHost(parsed, options2, schemeHandler, isIP) {
-      if (hasForbiddenDomainHost(parsed, options2, schemeHandler, isIP)) {
+    function canonicalizeHost(parsed, options3, schemeHandler, isIP) {
+      if (hasForbiddenDomainHost(parsed, options3, schemeHandler, isIP)) {
         parsed.error = parsed.error || MALFORMED_HOST_ERROR;
         return true;
       }
-      if (!options2.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options2.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) {
+      if (!options3.unicodeSupport && (!schemeHandler || !schemeHandler.unicodeSupport) && parsed.host && !isIPLiteral(parsed.host) && (options3.domainHost || schemeHandler && schemeHandler.domainHost) && isIP === false && nonSimpleDomain(parsed.host)) {
         let url2;
         try {
           url2 = new URL("http://" + parsed.host);
@@ -4226,16 +4226,16 @@ var require_fast_uri = __commonJS({
       }
       return false;
     }
-    function hasForbiddenDomainHost(parsed, options2, schemeHandler, isIP) {
+    function hasForbiddenDomainHost(parsed, options3, schemeHandler, isIP) {
       return Boolean(
-        parsed.host && isIP === false && !isIPLiteral(parsed.host) && (options2.domainHost || schemeHandler && schemeHandler.domainHost) && FORBIDDEN_DOMAIN_HOST_CHARACTER.test(parsed.host)
+        parsed.host && isIP === false && !isIPLiteral(parsed.host) && (options3.domainHost || schemeHandler && schemeHandler.domainHost) && FORBIDDEN_DOMAIN_HOST_CHARACTER.test(parsed.host)
       );
     }
     function isHostOnlyURL(url2) {
       return url2.username === "" && url2.password === "" && url2.port === "" && url2.pathname === "/" && url2.search === "" && url2.hash === "" && url2.hostname !== "";
     }
     function parseWithStatus(uri, opts) {
-      const options2 = Object.assign({}, opts);
+      const options3 = Object.assign({}, opts);
       const parsed = {
         scheme: void 0,
         userinfo: void 0,
@@ -4252,9 +4252,9 @@ var require_fast_uri = __commonJS({
       let malformedIPLiteral = false;
       let malformedScheme = false;
       let isIP = false;
-      if (options2.reference === "suffix") {
-        if (options2.scheme) {
-          uri = options2.scheme + ":" + uri;
+      if (options3.reference === "suffix") {
+        if (options3.scheme) {
+          uri = options3.scheme + ":" + uri;
         } else {
           uri = "//" + uri;
         }
@@ -4333,19 +4333,19 @@ var require_fast_uri = __commonJS({
         } else {
           parsed.reference = "uri";
         }
-        if (options2.reference && options2.reference !== "suffix" && options2.reference !== parsed.reference) {
-          parsed.error = parsed.error || "URI is not a " + options2.reference + " reference.";
+        if (options3.reference && options3.reference !== "suffix" && options3.reference !== parsed.reference) {
+          parsed.error = parsed.error || "URI is not a " + options3.reference + " reference.";
         }
-        const schemeHandler = getSchemeHandler(options2.scheme || parsed.scheme);
+        const schemeHandler = getSchemeHandler(options3.scheme || parsed.scheme);
         if (!malformedIPLiteral) {
-          malformedHost = canonicalizeHost(parsed, options2, schemeHandler, isIP);
+          malformedHost = canonicalizeHost(parsed, options3, schemeHandler, isIP);
         }
         if (uri.indexOf("%") !== -1 && parsed.host !== void 0 && !malformedIPLiteral) {
           let host = isIP ? parsed.host : normalizePercentEncoding(parsed.host, true);
           if (!isIP) {
             host = normalizePercentEncoding(host.toLowerCase());
           }
-          parsed.host = isIP || options2.scheme !== "null" ? reescapeHostDelimiters(host, isIP) : host;
+          parsed.host = isIP || options3.scheme !== "null" ? reescapeHostDelimiters(host, isIP) : host;
         }
         if (!schemeHandler || schemeHandler && !schemeHandler.skipNormalize) {
           if (parsed.path) {
@@ -4359,7 +4359,7 @@ var require_fast_uri = __commonJS({
           }
         }
         if (schemeHandler && schemeHandler.parse) {
-          schemeHandler.parse(parsed, options2);
+          schemeHandler.parse(parsed, options3);
           if (schemeHandler === SCHEMES.urn && parsed.nid === void 0) {
             malformedSchemeSpecific = true;
           }
@@ -4906,10 +4906,10 @@ var require_core = __commonJS({
     Ajv2.ValidationError = validation_error_1.default;
     Ajv2.MissingRefError = ref_error_1.default;
     exports2.default = Ajv2;
-    function checkOptions(checkOpts, options2, msg, log = "error") {
+    function checkOptions(checkOpts, options3, msg, log = "error") {
       for (const key2 in checkOpts) {
         const opt = key2;
-        if (opt in options2)
+        if (opt in options3)
           this.logger[log](`${msg}: option ${key2}. ${checkOpts[opt]}`);
       }
     }
@@ -7378,12 +7378,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list, fs29, exportName) {
+    function addFormats(ajv, list, fs30, exportName) {
       var _a3;
       var _b;
       (_a3 = (_b = ajv.opts.code).formats) !== null && _a3 !== void 0 ? _a3 : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs29[f]);
+        ajv.addFormat(f, fs30[f]);
     }
     module2.exports = exports2 = formatsPlugin;
     Object.defineProperty(exports2, "__esModule", { value: true });
@@ -7392,7 +7392,7 @@ var require_dist = __commonJS({
 });
 
 // src/server/job-reply.ts
-function jobReply(name, data, batch, run3, key2) {
+function jobReply(name, data, batch, run4, key2) {
   const { task, production: job, productionContext } = data;
   if (!job || job.id !== batch) throw Error("\u5F53\u524D\u5236\u4F5C\u6279\u6B21\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6838\u5BF9");
   if (name !== "get_production") {
@@ -7406,8 +7406,8 @@ function jobReply(name, data, batch, run3, key2) {
       cell: cell && { key: key2, status: cell.status, detail: cell.detail, artifactId: cell.artifact?.id }
     };
   }
-  const edit = run3 && Object.values(job.edits ?? {}).find((e) => e.run === run3);
-  if (run3 && !edit) throw Error("\u4FEE\u6539\u4EFB\u52A1\u5DF2\u5931\u6548");
+  const edit = run4 && Object.values(job.edits ?? {}).find((e) => e.run === run4);
+  if (run4 && !edit) throw Error("\u4FEE\u6539\u4EFB\u52A1\u5DF2\u5931\u6548");
   const keys3 = edit ? edit.keys ?? [edit.key] : void 0;
   const cells = job.cells.filter((c) => !keys3 || keys3.includes(c.key)).map(({ artifact, ...cell }) => cell);
   const { message, edits, copyAudits, cells: all, ...metadata } = job;
@@ -7714,9 +7714,9 @@ async function reserveHost(core, slot = 0) {
   }
   const nonce = (0, import_node_crypto2.randomUUID)();
   await import_node_fs.promises.writeFile(owner, nonce, { flag: "wx" });
-  const share = async (origin, taskId, specVersion, domainUI) => {
+  const share = async (origin2, taskId, specVersion, domainUI) => {
     const temp = lock + "." + nonce + ".tmp";
-    await import_node_fs.promises.writeFile(temp, JSON.stringify({ origin, taskId, specVersion, domainUI, nonce, pid: process.pid }), { flag: "wx" });
+    await import_node_fs.promises.writeFile(temp, JSON.stringify({ origin: origin2, taskId, specVersion, domainUI, nonce, pid: process.pid }), { flag: "wx" });
     await import_node_fs.promises.rename(temp, lock + ".json");
   };
   let released = false;
@@ -8097,8 +8097,8 @@ function previewData() {
 
 // src/server/ec-preview.ts
 var ecHash = (data = previewData()) => encodeURIComponent(JSON.stringify(data)).replaceAll("'", "%27");
-function ecPreviewUrl(origin, data = previewData()) {
-  return origin + "/#" + ecHash(data);
+function ecPreviewUrl(origin2, data = previewData()) {
+  return origin2 + "/#" + ecHash(data);
 }
 function ecTemplate(brand2) {
   if (!/^[a-zA-Z0-9_-]+$/.test(brand2)) throw new Error("EC \u57DF\u540D\u65E0\u6548");
@@ -8251,15 +8251,15 @@ async function scan(root, core, task, kind, changed) {
   const dir = import_node_path8.default.join(await fs7.realpath(core), "src", ec ? "views" : "domain-ui", ec ? ecTemplate(name) : name);
   if (import_node_path8.default.relative(dir, await fs7.realpath(dir))) throw Error("\u56FE\u7247\u76EE\u5F55\u4E0D\u80FD\u6307\u5411\u5916\u90E8");
   const { files: files2 } = await collectSource(dir, ec);
-  const cache = import_node_path8.default.join(root, "image-backups", task.id, kind);
-  await fs7.mkdir(cache, { recursive: true });
+  const cache2 = import_node_path8.default.join(root, "image-backups", task.id, kind);
+  await fs7.mkdir(cache2, { recursive: true });
   const totals = { before: 0, after: 0, count: 0, optimized: 0 };
   let browser, page;
   try {
     for (const [file2, input2] of files2) {
       if (!/\.webp$/i.test(file2) || changed && !changed.has(file2)) continue;
       const full = import_node_path8.default.join(dir, file2), id = hash(input2), q = quality(file2);
-      const record3 = import_node_path8.default.join(cache, id + ".json");
+      const record3 = import_node_path8.default.join(cache2, id + ".json");
       const old = await fs7.readFile(record3, "utf8").then(JSON.parse).catch((e) => {
         if (e.code !== "ENOENT") throw e;
       });
@@ -8285,7 +8285,7 @@ async function scan(root, core, task, kind, changed) {
         if (encoded) output2 = Buffer.from(encoded, "base64");
       }
       if (output2.length < input2.length) {
-        const backup = import_node_path8.default.join(cache, id + ".webp");
+        const backup = import_node_path8.default.join(cache2, id + ".webp");
         await fs7.writeFile(backup, input2, { flag: "wx" }).catch((e) => {
           if (e.code !== "EEXIST") throw e;
         });
@@ -8301,7 +8301,7 @@ async function scan(root, core, task, kind, changed) {
             }
             throw Error("\u56FE\u7247\u6B63\u5728\u4FEE\u6539\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5 " + file2);
           }
-          await save(import_node_path8.default.join(cache, hash(output2) + ".json"), JSON.stringify({ before: input2.length, original: id, file: file2, q }));
+          await save(import_node_path8.default.join(cache2, hash(output2) + ".json"), JSON.stringify({ before: input2.length, original: id, file: file2, q }));
           await fs7.rename(tmp, full);
           totals.optimized++;
         } finally {
@@ -23468,10 +23468,10 @@ var options = markets_data_default.countries.flatMap((country) => country.langua
 }));
 var marketOptions = [...preferred.flatMap((id) => options.filter((o) => o.id === id)), ...options.filter((o) => !preferred.includes(o.id))];
 var byId = new Map(marketOptions.map((option) => [option.id, option]));
-var marketId = (market) => `${market.region.toUpperCase()}:${Intl.getCanonicalLocales(market.locale.replaceAll("_", "-"))[0]}`;
-function getMarket(market) {
+var marketId = (market2) => `${market2.region.toUpperCase()}:${Intl.getCanonicalLocales(market2.locale.replaceAll("_", "-"))[0]}`;
+function getMarket(market2) {
   try {
-    return byId.get(marketId(market));
+    return byId.get(marketId(market2));
   } catch {
     return void 0;
   }
@@ -23581,9 +23581,9 @@ async function scanSite(host, core, fetchResource = request) {
         };
       });
     };
-    let home = await visit2("https://" + host + "/").catch(() => null);
-    if (!home?.text.trim()) home = await visit2("https://www." + host + "/");
-    if (!home.text.trim() || /captcha|access denied|just a moment|checking your browser/i.test(home.title)) throw Error("\u7F51\u7AD9\u9650\u5236\u8BBF\u95EE");
+    let home2 = await visit2("https://" + host + "/").catch(() => null);
+    if (!home2?.text.trim()) home2 = await visit2("https://www." + host + "/");
+    if (!home2.text.trim() || /captcha|access denied|just a moment|checking your browser/i.test(home2.title)) throw Error("\u7F51\u7AD9\u9650\u5236\u8BBF\u95EE");
     await p.evaluate(async () => {
       for (let i = 0; i < 16 && i * 850 < document.body.scrollHeight; i++) {
         scrollTo(0, i * 850);
@@ -23614,7 +23614,7 @@ async function scanSite(host, core, fetchResource = request) {
     } finally {
       await sampler.close();
     }
-    const pages = [home], seen = /* @__PURE__ */ new Set([p.url()]);
+    const pages = [home2], seen = /* @__PURE__ */ new Set([p.url()]);
     const category = /categor|collection|catalog|shop|store|produtos|products\/?$/i;
     const item = /products?\/|item\/|detail|\/p\/|produto\/|goods\/|sku=/i;
     for (const rule of [category, item, item, category, item]) {
@@ -23639,19 +23639,19 @@ async function scanSite(host, core, fetchResource = request) {
       [/fashion|apparel|dress|服饰|vestido/i, "\u65F6\u5C1A\u670D\u9970 \xB7 \u63D0\u53D6\u9762\u6599\u7EB9\u7406\u4E0E\u88C1\u7247\u7EBF\u6761\uFF0C\u7A81\u51FA\u7A7F\u642D\u573A\u666F"],
       [/furniture|kitchen|家具|cozinha/i, "\u5BB6\u5C45\u751F\u6D3B \xB7 \u63D0\u53D6\u5B9E\u7269\u6750\u8D28\u4E0E\u4F7F\u7528\u573A\u666F\uFF0C\u91C7\u7528\u81EA\u7136\u5149\u63D2\u753B"]
     ];
-    const direction = styles2.find(([r]) => r.test(text3))?.[1] || "\u4EE5\u300C" + (products[0] || home.title || host) + "\u300D\u7684\u9020\u578B\u4E0E\u6750\u8D28\u7ED8\u5236\u539F\u521B\u56FE\u6807\u548C\u72B6\u6001\u63D2\u753B";
-    const lang = String(home.lang || "").replace("_", "-").toLowerCase();
-    const market = marketOptions.find((m) => m.locale.toLowerCase() === lang) || marketOptions.find((m) => m.region.toLowerCase() === host.split(".").pop() && m.locale.toLowerCase().startsWith(lang.split("-")[0]));
+    const direction = styles2.find(([r]) => r.test(text3))?.[1] || "\u4EE5\u300C" + (products[0] || home2.title || host) + "\u300D\u7684\u9020\u578B\u4E0E\u6750\u8D28\u7ED8\u5236\u539F\u521B\u56FE\u6807\u548C\u72B6\u6001\u63D2\u753B";
+    const lang = String(home2.lang || "").replace("_", "-").toLowerCase();
+    const market2 = marketOptions.find((m) => m.locale.toLowerCase() === lang) || marketOptions.find((m) => m.region.toLowerCase() === host.split(".").pop() && m.locale.toLowerCase().startsWith(lang.split("-")[0]));
     return {
       host,
       palette,
-      brand: home.logo || home.title || host,
+      brand: home2.logo || home2.title || host,
       products,
       direction,
-      color: home.color,
+      color: home2.color,
       lang,
       pages: pages.length,
-      market: market && { region: market.region, locale: market.locale },
+      market: market2 && { region: market2.region, locale: market2.locale },
       image: photo.toString("base64")
     };
   } finally {
@@ -23682,8 +23682,8 @@ async function setupRepo(core, host, kind) {
     const existing = matches.length > 0;
     if (existing) {
       if (import_node_path9.default.relative(target, await fs8.realpath(target))) throw Error("\u672C\u5730\u76EE\u5F55\u4E0D\u5339\u914D");
-      const origin = await git(target, "remote", "get-url", "origin").catch(() => "");
-      if (origin && origin.toLowerCase() !== url2.toLowerCase()) throw Error("\u672C\u5730\u9879\u76EE\u5F52\u5C5E\u4E0D\u4E00\u81F4\uFF0C\u5DF2\u4FDD\u7559\u6587\u4EF6");
+      const origin2 = await git(target, "remote", "get-url", "origin").catch(() => "");
+      if (origin2 && origin2.toLowerCase() !== url2.toLowerCase()) throw Error("\u672C\u5730\u9879\u76EE\u5F52\u5C5E\u4E0D\u4E00\u81F4\uFF0C\u5DF2\u4FDD\u7559\u6587\u4EF6");
     }
     const base = await remoteState(tmp, url2);
     let status = "\u5DF2\u5173\u8054";
@@ -23711,6 +23711,7 @@ async function setupRepo(core, host, kind) {
   }
 }
 var jobs = /* @__PURE__ */ new Map();
+var setupBusy = () => [...jobs.values()].some((job) => job.pending);
 function domainSetup(value, mode) {
   const domain2 = publicHost(value);
   const active2 = [...jobs.values()].find((j) => j.domain === domain2 && j.pending);
@@ -23833,17 +23834,17 @@ function localWorkers(store) {
     await check2();
     const core = await locateCore();
     if (!core) throw Error("\u672A\u627E\u5230\u672C\u5730 core\uFF0C\u8BF7\u5148\u914D\u7F6E\u9884\u89C8\u76EE\u5F55\u3002");
-    const home = publicHost(task.brief.domain);
+    const home2 = publicHost(task.brief.domain);
     const dirs = [];
     const targets = /* @__PURE__ */ new Map();
     for (const kind of ["ui", "ec"]) {
       if (edit && (edit.key.endsWith("/ec") ? "ec" : "ui") !== kind) continue;
       if (task.brief.mode !== "both" && task.brief.mode !== kind) continue;
       await check2();
-      if (!edit) await setupRepo(core, home, kind).catch(() => {
+      if (!edit) await setupRepo(core, home2, kind).catch(() => {
         throw Error("\u65E0\u6CD5\u51C6\u5907 " + kind.toUpperCase() + " \u4ED3\u5E93\uFF0C\u8BF7\u68C0\u67E5\u516C\u53F8\u7F51\u7EDC\u3001Git \u6743\u9650\u548C\u672C\u5730\u76EE\u5F55\u3002");
       });
-      const folder3 = kind === "ui" ? brand(home) : ecTemplate(brand(home));
+      const folder3 = kind === "ui" ? brand(home2) : ecTemplate(brand(home2));
       const dir = import_node_path10.default.join(await import_node_fs6.promises.realpath(core), "src", kind === "ui" ? "domain-ui" : "views", folder3);
       if (import_node_path10.default.relative(dir, await import_node_fs6.promises.realpath(dir))) throw Error("\u9879\u76EE\u76EE\u5F55\u4E0D\u53EF\u4E3A\u94FE\u63A5");
       dirs.push(dir);
@@ -23999,14 +24000,14 @@ function localWorkers(store) {
         const result = await jobs2.reserveEdit();
         waiting = result.waiting;
         if (!result.item) break;
-        const { id, fid, run: run3 } = result.item;
+        const { id, fid, run: run4 } = result.item;
         const controller = new AbortController();
-        active2.set(run3, controller);
-        void launch(id, controller, fid).catch((e) => jobs2.failEdit(id, fid, run3, e.message).catch(() => {
+        active2.set(run4, controller);
+        void launch(id, controller, fid).catch((e) => jobs2.failEdit(id, fid, run4, e.message).catch(() => {
         })).finally(async () => {
-          await jobs2.releaseEdit(id, fid, run3).catch(() => {
+          await jobs2.releaseEdit(id, fid, run4).catch(() => {
           });
-          active2.delete(run3);
+          active2.delete(run4);
           schedule();
         });
       }
@@ -24026,7 +24027,7 @@ function localWorkers(store) {
     await jobs2.startEdit(id, fid, (0, import_node_crypto6.randomUUID)());
     schedule();
   }
-  return { start, sendEdit, resume: () => schedule(), stop: () => {
+  return { busy: () => active2.size > 0 || draining, start, sendEdit, resume: () => schedule(), stop: () => {
     stopped = true;
     clearTimeout(timer);
     active2.forEach((c) => c.abort());
@@ -24407,8 +24408,8 @@ function getErrorMap() {
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path33, errorMaps, issueData } = params;
-  const fullPath = [...path33, ...issueData.path || []];
+  const { data, path: path34, errorMaps, issueData } = params;
+  const fullPath = [...path34, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -24523,11 +24524,11 @@ var errorUtil;
 
 // node_modules/.pnpm/zod@4.6.7/node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path33, key2) {
+  constructor(parent, value, path34, key2) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path33;
+    this._path = path34;
     this._key = key2;
   }
   get path() {
@@ -24906,11 +24907,11 @@ function datetimeRegex(args) {
   regex = `${regex}(${opts.join("|")})`;
   return new RegExp(`^${regex}$`);
 }
-function isValidIP(ip, version3) {
-  if ((version3 === "v4" || !version3) && ipv4Regex.test(ip)) {
+function isValidIP(ip, version4) {
+  if ((version4 === "v4" || !version4) && ipv4Regex.test(ip)) {
     return true;
   }
-  if ((version3 === "v6" || !version3) && ipv6Regex.test(ip)) {
+  if ((version4 === "v6" || !version4) && ipv6Regex.test(ip)) {
     return true;
   }
   return false;
@@ -24937,11 +24938,11 @@ function isValidJWT(jwt2, alg) {
     return false;
   }
 }
-function isValidCidr(ip, version3) {
-  if ((version3 === "v4" || !version3) && ipv4CidrRegex.test(ip)) {
+function isValidCidr(ip, version4) {
+  if ((version4 === "v4" || !version4) && ipv4CidrRegex.test(ip)) {
     return true;
   }
-  if ((version3 === "v6" || !version3) && ipv6CidrRegex.test(ip)) {
+  if ((version4 === "v6" || !version4) && ipv6CidrRegex.test(ip)) {
     return true;
   }
   return false;
@@ -25294,48 +25295,48 @@ var ZodString = class _ZodString2 extends ZodType {
       ...errorUtil.errToObj(message)
     });
   }
-  jwt(options2) {
-    return this._addCheck({ kind: "jwt", ...errorUtil.errToObj(options2) });
+  jwt(options3) {
+    return this._addCheck({ kind: "jwt", ...errorUtil.errToObj(options3) });
   }
-  ip(options2) {
-    return this._addCheck({ kind: "ip", ...errorUtil.errToObj(options2) });
+  ip(options3) {
+    return this._addCheck({ kind: "ip", ...errorUtil.errToObj(options3) });
   }
-  cidr(options2) {
-    return this._addCheck({ kind: "cidr", ...errorUtil.errToObj(options2) });
+  cidr(options3) {
+    return this._addCheck({ kind: "cidr", ...errorUtil.errToObj(options3) });
   }
-  datetime(options2) {
-    if (typeof options2 === "string") {
+  datetime(options3) {
+    if (typeof options3 === "string") {
       return this._addCheck({
         kind: "datetime",
         precision: null,
         offset: false,
         local: false,
-        message: options2
+        message: options3
       });
     }
     return this._addCheck({
       kind: "datetime",
-      precision: typeof options2?.precision === "undefined" ? null : options2?.precision,
-      offset: options2?.offset ?? false,
-      local: options2?.local ?? false,
-      ...errorUtil.errToObj(options2?.message)
+      precision: typeof options3?.precision === "undefined" ? null : options3?.precision,
+      offset: options3?.offset ?? false,
+      local: options3?.local ?? false,
+      ...errorUtil.errToObj(options3?.message)
     });
   }
   date(message) {
     return this._addCheck({ kind: "date", message });
   }
-  time(options2) {
-    if (typeof options2 === "string") {
+  time(options3) {
+    if (typeof options3 === "string") {
       return this._addCheck({
         kind: "time",
         precision: null,
-        message: options2
+        message: options3
       });
     }
     return this._addCheck({
       kind: "time",
-      precision: typeof options2?.precision === "undefined" ? null : options2?.precision,
-      ...errorUtil.errToObj(options2?.message)
+      precision: typeof options3?.precision === "undefined" ? null : options3?.precision,
+      ...errorUtil.errToObj(options3?.message)
     });
   }
   duration(message) {
@@ -25348,12 +25349,12 @@ var ZodString = class _ZodString2 extends ZodType {
       ...errorUtil.errToObj(message)
     });
   }
-  includes(value, options2) {
+  includes(value, options3) {
     return this._addCheck({
       kind: "includes",
       value,
-      position: options2?.position,
-      ...errorUtil.errToObj(options2?.message)
+      position: options3?.position,
+      ...errorUtil.errToObj(options3?.message)
     });
   }
   startsWith(value, message) {
@@ -26637,7 +26638,7 @@ ZodObject.lazycreate = (shape, params) => {
 var ZodUnion = class extends ZodType {
   _parse(input2) {
     const { ctx } = this._processInputParams(input2);
-    const options2 = this._def.options;
+    const options3 = this._def.options;
     function handleResults(results) {
       for (const result of results) {
         if (result.result.status === "valid") {
@@ -26658,7 +26659,7 @@ var ZodUnion = class extends ZodType {
       return INVALID;
     }
     if (ctx.common.async) {
-      return Promise.all(options2.map(async (option) => {
+      return Promise.all(options3.map(async (option) => {
         const childCtx = {
           ...ctx,
           common: {
@@ -26679,7 +26680,7 @@ var ZodUnion = class extends ZodType {
     } else {
       let dirty = void 0;
       const issues = [];
-      for (const option of options2) {
+      for (const option of options3) {
         const childCtx = {
           ...ctx,
           common: {
@@ -26809,9 +26810,9 @@ var ZodDiscriminatedUnion = class _ZodDiscriminatedUnion extends ZodType {
    * @param types an array of object schemas
    * @param params
    */
-  static create(discriminator, options2, params) {
+  static create(discriminator, options3, params) {
     const optionsMap = /* @__PURE__ */ new Map();
-    for (const type of options2) {
+    for (const type of options3) {
       const discriminatorValues = getDiscriminator(type.shape[discriminator]);
       if (!discriminatorValues.length) {
         throw new Error(`A discriminator value for key \`${discriminator}\` could not be extracted from all schema options`);
@@ -26826,7 +26827,7 @@ var ZodDiscriminatedUnion = class _ZodDiscriminatedUnion extends ZodType {
     return new _ZodDiscriminatedUnion({
       typeName: ZodFirstPartyTypeKind.ZodDiscriminatedUnion,
       discriminator,
-      options: options2,
+      options: options3,
       optionsMap,
       ...processCreateParams(params)
     });
@@ -28482,10 +28483,10 @@ function mergeDefs(...defs) {
 function cloneDef(schema2) {
   return mergeDefs(schema2._zod.def);
 }
-function getElementAtPath(obj, path33) {
-  if (!path33)
+function getElementAtPath(obj, path34) {
+  if (!path34)
     return obj;
-  return path33.reduce((acc, key2) => acc?.[key2], obj);
+  return path34.reduce((acc, key2) => acc?.[key2], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys3 = Object.keys(promisesObj);
@@ -28825,11 +28826,11 @@ function explicitlyAborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path33, issues) {
+function prefixIssues(path34, issues) {
   return issues.map((iss) => {
     var _a3;
     (_a3 = iss).path ?? (_a3.path = []);
-    iss.path.unshift(path33);
+    iss.path.unshift(path34);
     return iss;
   });
 }
@@ -29291,16 +29292,16 @@ function flattenError(error62, mapper = (issue2) => issue2.message) {
 }
 function formatError(error62, mapper = (issue2) => issue2.message) {
   const fieldErrors = { _errors: [] };
-  const processError = (error63, path33 = []) => {
+  const processError = (error63, path34 = []) => {
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path33, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path34, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path33, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path34, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path33, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path34, ...issue2.path]);
       } else {
-        const fullpath = [...path33, ...issue2.path];
+        const fullpath = [...path34, ...issue2.path];
         if (fullpath.length === 0) {
           fieldErrors._errors.push(mapper(issue2));
         } else {
@@ -29339,17 +29340,17 @@ function formatError(error62, mapper = (issue2) => issue2.message) {
 }
 function treeifyError(error62, mapper = (issue2) => issue2.message) {
   const result = { errors: [] };
-  const processError = (error63, path33 = []) => {
+  const processError = (error63, path34 = []) => {
     var _a3;
     for (const issue2 of error63.issues) {
       if (issue2.code === "invalid_union" && issue2.errors.length) {
-        issue2.errors.map((issues) => processError({ issues }, [...path33, ...issue2.path]));
+        issue2.errors.map((issues) => processError({ issues }, [...path34, ...issue2.path]));
       } else if (issue2.code === "invalid_key") {
-        processError({ issues: issue2.issues }, [...path33, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path34, ...issue2.path]);
       } else if (issue2.code === "invalid_element") {
-        processError({ issues: issue2.issues }, [...path33, ...issue2.path]);
+        processError({ issues: issue2.issues }, [...path34, ...issue2.path]);
       } else {
-        const fullpath = [...path33, ...issue2.path];
+        const fullpath = [...path34, ...issue2.path];
         if (fullpath.length === 0) {
           result.errors.push(mapper(issue2));
           continue;
@@ -29388,8 +29389,8 @@ function treeifyError(error62, mapper = (issue2) => issue2.message) {
 }
 function toDotPath(_path) {
   const segs = [];
-  const path33 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
-  for (const seg of path33) {
+  const path34 = _path.map((seg) => typeof seg === "object" ? seg.key : seg);
+  for (const seg of path34) {
     if (typeof seg === "number")
       segs.push(`[${seg}]`);
     else if (typeof seg === "symbol")
@@ -29655,10 +29656,10 @@ function nanoidOfLength(length) {
 var duration = /^P(?:(\d+W)|(?!.*W)(?=\d|T\d)(\d+Y)?(\d+M)?(\d+D)?(T(?=\d)(\d+H)?(\d+M)?(\d+([.,]\d+)?S)?)?)$/;
 var extendedDuration = /^[-+]?P(?!$)(?:(?:[-+]?\d+Y)|(?:[-+]?\d+[.,]\d+Y$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:(?:[-+]?\d+W)|(?:[-+]?\d+[.,]\d+W$))?(?:(?:[-+]?\d+D)|(?:[-+]?\d+[.,]\d+D$))?(?:T(?=[\d+-])(?:(?:[-+]?\d+H)|(?:[-+]?\d+[.,]\d+H$))?(?:(?:[-+]?\d+M)|(?:[-+]?\d+[.,]\d+M$))?(?:[-+]?\d+(?:[.,]\d+)?S)?)??$/;
 var guid = /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$/;
-var uuid = (version3) => {
-  if (!version3)
+var uuid = (version4) => {
+  if (!version4)
     return /^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$/;
-  return new RegExp(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${version3}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`);
+  return new RegExp(`^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-${version4}[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$`);
 };
 var uuid4 = /* @__PURE__ */ uuid(4);
 var uuid6 = /* @__PURE__ */ uuid(6);
@@ -29769,13 +29770,13 @@ var numericOriginMap = {
 };
 var $ZodCheckLessThan = /* @__PURE__ */ $constructor("$ZodCheckLessThan", (inst, def) => {
   $ZodCheck.init(inst, def);
-  const origin = numericOriginMap[typeof def.value];
+  const origin2 = numericOriginMap[typeof def.value];
   inst._zod.check = (payload) => {
     if (def.inclusive ? payload.value <= def.value : payload.value < def.value) {
       return;
     }
     payload.issues.push({
-      origin: numericOriginMap[typeof payload.value] ?? origin,
+      origin: numericOriginMap[typeof payload.value] ?? origin2,
       code: "too_big",
       maximum: typeof def.value === "object" ? def.value.getTime() : def.value,
       input: payload.value,
@@ -29787,13 +29788,13 @@ var $ZodCheckLessThan = /* @__PURE__ */ $constructor("$ZodCheckLessThan", (inst,
 });
 var $ZodCheckGreaterThan = /* @__PURE__ */ $constructor("$ZodCheckGreaterThan", (inst, def) => {
   $ZodCheck.init(inst, def);
-  const origin = numericOriginMap[typeof def.value];
+  const origin2 = numericOriginMap[typeof def.value];
   inst._zod.check = (payload) => {
     if (def.inclusive ? payload.value >= def.value : payload.value > def.value) {
       return;
     }
     payload.issues.push({
-      origin: numericOriginMap[typeof payload.value] ?? origin,
+      origin: numericOriginMap[typeof payload.value] ?? origin2,
       code: "too_small",
       minimum: typeof def.value === "object" ? def.value.getTime() : def.value,
       input: payload.value,
@@ -29828,14 +29829,14 @@ var $ZodCheckNumberFormat = /* @__PURE__ */ $constructor("$ZodCheckNumberFormat"
   $ZodCheck.init(inst, def);
   def.format = def.format || "float64";
   const isInt = def.format?.includes("int");
-  const origin = isInt ? "int" : "number";
+  const origin2 = isInt ? "int" : "number";
   const [minimum, maximum] = NUMBER_FORMAT_RANGES[def.format];
   inst._zod.check = (payload) => {
     const input2 = payload.value;
     if (isInt) {
       if (!Number.isInteger(input2)) {
         payload.issues.push({
-          expected: origin,
+          expected: origin2,
           format: def.format,
           code: "invalid_type",
           continue: false,
@@ -29852,7 +29853,7 @@ var $ZodCheckNumberFormat = /* @__PURE__ */ $constructor("$ZodCheckNumberFormat"
             maximum: Number.MAX_SAFE_INTEGER,
             note: "Integers must be within the safe integer range.",
             inst,
-            origin,
+            origin: origin2,
             inclusive: true,
             continue: !def.abort
           });
@@ -29863,7 +29864,7 @@ var $ZodCheckNumberFormat = /* @__PURE__ */ $constructor("$ZodCheckNumberFormat"
             minimum: Number.MIN_SAFE_INTEGER,
             note: "Integers must be within the safe integer range.",
             inst,
-            origin,
+            origin: origin2,
             inclusive: true,
             continue: !def.abort
           });
@@ -29995,9 +29996,9 @@ var $ZodCheckMaxLength = /* @__PURE__ */ $constructor("$ZodCheckMaxLength", (ins
     const length = typeof input2 === "string" && units > def.maximum ? codePointLength(input2) : units;
     if (length <= def.maximum)
       return;
-    const origin = getLengthableOrigin(input2);
+    const origin2 = getLengthableOrigin(input2);
     payload.issues.push({
-      origin,
+      origin: origin2,
       code: "too_big",
       maximum: def.maximum,
       inclusive: true,
@@ -30017,9 +30018,9 @@ var $ZodCheckMinLength = /* @__PURE__ */ $constructor("$ZodCheckMinLength", (ins
     const length = typeof input2 === "string" && units >= def.minimum && units < def.minimum * 2 ? codePointLength(input2) : units;
     if (length >= def.minimum)
       return;
-    const origin = getLengthableOrigin(input2);
+    const origin2 = getLengthableOrigin(input2);
     payload.issues.push({
-      origin,
+      origin: origin2,
       code: "too_small",
       minimum: def.minimum,
       inclusive: true,
@@ -30039,10 +30040,10 @@ var $ZodCheckLengthEquals = /* @__PURE__ */ $constructor("$ZodCheckLengthEquals"
     const length = typeof input2 === "string" && units >= def.length && units <= def.length * 2 ? codePointLength(input2) : units;
     if (length === def.length)
       return;
-    const origin = getLengthableOrigin(input2);
+    const origin2 = getLengthableOrigin(input2);
     const tooBig = length > def.length;
     payload.issues.push({
-      origin,
+      origin: origin2,
       ...tooBig ? { code: "too_big", maximum: def.length } : { code: "too_small", minimum: def.length },
       inclusive: true,
       exact: true,
@@ -33067,8 +33068,8 @@ var error = () => {
     set: { unit: "\u0639\u0646\u0635\u0631", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" },
     map: { unit: "\u0639\u0646\u0635\u0631", verb: "\u0623\u0646 \u064A\u062D\u0648\u064A" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0645\u062F\u062E\u0644",
@@ -33179,8 +33180,8 @@ var error2 = () => {
     set: { unit: "element", verb: "olmal\u0131d\u0131r" },
     map: { unit: "element", verb: "olmal\u0131d\u0131r" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "input",
@@ -33340,8 +33341,8 @@ var error3 = () => {
       verb: "\u043C\u0435\u0446\u044C"
     }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0443\u0432\u043E\u0434",
@@ -33459,8 +33460,8 @@ var error4 = () => {
     set: { unit: "\u0435\u043B\u0435\u043C\u0435\u043D\u0442\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" },
     map: { unit: "\u0435\u043B\u0435\u043C\u0435\u043D\u0442\u0430", verb: "\u0434\u0430 \u0441\u044A\u0434\u044A\u0440\u0436\u0430" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0432\u0445\u043E\u0434",
@@ -33585,8 +33586,8 @@ var error5 = () => {
     set: { unit: "\u0986\u0987\u099F\u09C7\u09AE", verb: "\u09A5\u09BE\u0995\u09A4\u09C7 \u09B9\u09AC\u09C7" },
     map: { unit: "\u098F\u09A8\u09CD\u099F\u09CD\u09B0\u09BF", verb: "\u09A5\u09BE\u0995\u09A4\u09C7 \u09B9\u09AC\u09C7" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0987\u09A8\u09AA\u09C1\u099F",
@@ -33699,8 +33700,8 @@ var error6 = () => {
     set: { unit: "elements", verb: "contenir" },
     map: { unit: "elements", verb: "contenir" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "entrada",
@@ -33813,8 +33814,8 @@ var error7 = () => {
     set: { unit: "\u062F\u0627\u0646\u06D5", verb: "\u0628\u06CE\u062A" },
     map: { unit: "\u062F\u0627\u0646\u06D5", verb: "\u0628\u06CE\u062A" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "regex",
@@ -33946,8 +33947,8 @@ var error8 = () => {
     set: { unit: "prvk\u016F", verb: "m\xEDt" },
     map: { unit: "prvk\u016F", verb: "m\xEDt" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "regul\xE1rn\xED v\xFDraz",
@@ -34063,8 +34064,8 @@ var error9 = () => {
     set: { unit: "elementer", verb: "indeholdt" },
     map: { unit: "elementer", verb: "indeholdt" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "input",
@@ -34128,19 +34129,19 @@ var error9 = () => {
       case "too_big": {
         const adj = issue2.inclusive ? "<=" : "<";
         const sizing = getSizing(issue2.origin);
-        const origin = TypeDictionary[issue2.origin] ?? issue2.origin;
+        const origin2 = TypeDictionary[issue2.origin] ?? issue2.origin;
         if (sizing)
-          return `For stor: forventede ${origin ?? "value"} ${sizing.verb} ${adj} ${issue2.maximum.toString()} ${sizing.unit ?? "elementer"}`;
-        return `For stor: forventede ${origin ?? "value"} havde ${adj} ${issue2.maximum.toString()}`;
+          return `For stor: forventede ${origin2 ?? "value"} ${sizing.verb} ${adj} ${issue2.maximum.toString()} ${sizing.unit ?? "elementer"}`;
+        return `For stor: forventede ${origin2 ?? "value"} havde ${adj} ${issue2.maximum.toString()}`;
       }
       case "too_small": {
         const adj = issue2.inclusive ? ">=" : ">";
         const sizing = getSizing(issue2.origin);
-        const origin = TypeDictionary[issue2.origin] ?? issue2.origin;
+        const origin2 = TypeDictionary[issue2.origin] ?? issue2.origin;
         if (sizing) {
-          return `For lille: forventede ${origin} ${sizing.verb} ${adj} ${issue2.minimum.toString()} ${sizing.unit}`;
+          return `For lille: forventede ${origin2} ${sizing.verb} ${adj} ${issue2.minimum.toString()} ${sizing.unit}`;
         }
-        return `For lille: forventede ${origin} havde ${adj} ${issue2.minimum.toString()}`;
+        return `For lille: forventede ${origin2} havde ${adj} ${issue2.minimum.toString()}`;
       }
       case "invalid_format": {
         const _issue = issue2;
@@ -34184,8 +34185,8 @@ var error10 = () => {
     set: { unit: "Elemente", verb: "zu haben" },
     map: { unit: "Elemente", verb: "zu haben" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "Eingabe",
@@ -34298,8 +34299,8 @@ var error11 = () => {
     set: { unit: "\u03C3\u03C4\u03BF\u03B9\u03C7\u03B5\u03AF\u03B1", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" },
     map: { unit: "\u03BA\u03B1\u03C4\u03B1\u03C7\u03C9\u03C1\u03AE\u03C3\u03B5\u03B9\u03C2", verb: "\u03BD\u03B1 \u03AD\u03C7\u03B5\u03B9" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u03B5\u03AF\u03C3\u03BF\u03B4\u03BF\u03C2",
@@ -34411,8 +34412,8 @@ var error12 = () => {
     set: { unit: "items", verb: "to have" },
     map: { unit: "entries", verb: "to have" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "input",
@@ -34536,8 +34537,8 @@ var error13 = () => {
     set: { unit: "elementojn", verb: "havi" },
     map: { unit: "elementojn", verb: "havi" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "enigo",
@@ -34650,8 +34651,8 @@ var error14 = () => {
     array: { unit: "elementos", verb: "tener" },
     set: { unit: "elementos", verb: "tener" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "entrada",
@@ -34732,19 +34733,19 @@ var error14 = () => {
       case "too_big": {
         const adj = issue2.inclusive ? "<=" : "<";
         const sizing = getSizing(issue2.origin);
-        const origin = TypeDictionary[issue2.origin] ?? issue2.origin;
+        const origin2 = TypeDictionary[issue2.origin] ?? issue2.origin;
         if (sizing)
-          return `Demasiado grande: se esperaba que ${origin ?? "valor"} tuviera ${adj}${issue2.maximum.toString()} ${sizing.unit ?? "elementos"}`;
-        return `Demasiado grande: se esperaba que ${origin ?? "valor"} fuera ${adj}${issue2.maximum.toString()}`;
+          return `Demasiado grande: se esperaba que ${origin2 ?? "valor"} tuviera ${adj}${issue2.maximum.toString()} ${sizing.unit ?? "elementos"}`;
+        return `Demasiado grande: se esperaba que ${origin2 ?? "valor"} fuera ${adj}${issue2.maximum.toString()}`;
       }
       case "too_small": {
         const adj = issue2.inclusive ? ">=" : ">";
         const sizing = getSizing(issue2.origin);
-        const origin = TypeDictionary[issue2.origin] ?? issue2.origin;
+        const origin2 = TypeDictionary[issue2.origin] ?? issue2.origin;
         if (sizing) {
-          return `Demasiado peque\xF1o: se esperaba que ${origin} tuviera ${adj}${issue2.minimum.toString()} ${sizing.unit}`;
+          return `Demasiado peque\xF1o: se esperaba que ${origin2} tuviera ${adj}${issue2.minimum.toString()} ${sizing.unit}`;
         }
-        return `Demasiado peque\xF1o: se esperaba que ${origin} fuera ${adj}${issue2.minimum.toString()}`;
+        return `Demasiado peque\xF1o: se esperaba que ${origin2} fuera ${adj}${issue2.minimum.toString()}`;
       }
       case "invalid_format": {
         const _issue = issue2;
@@ -34788,8 +34789,8 @@ var error15 = () => {
     set: { unit: "\u0622\u06CC\u062A\u0645", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" },
     map: { unit: "\u0622\u06CC\u062A\u0645", verb: "\u062F\u0627\u0634\u062A\u0647 \u0628\u0627\u0634\u062F" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0648\u0631\u0648\u062F\u06CC",
@@ -34912,8 +34913,8 @@ var error16 = () => {
     int: { unit: "", subject: "kokonaisluvun" },
     date: { unit: "", subject: "p\xE4iv\xE4m\xE4\xE4r\xE4n" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "s\xE4\xE4nn\xF6llinen lauseke",
@@ -35025,8 +35026,8 @@ var error17 = () => {
     array: { unit: "\xE9l\xE9ments", verb: "avoir" },
     set: { unit: "\xE9l\xE9ments", verb: "avoir" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "expression r\xE9guli\xE8re",
@@ -35156,8 +35157,8 @@ var error18 = () => {
     set: { unit: "\xE9l\xE9ments", verb: "avoir" },
     map: { unit: "\xE9l\xE9ments", verb: "avoir" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "entr\xE9e",
@@ -35269,8 +35270,8 @@ var error19 = () => {
     set: { unit: "\u0A86\u0A87\u0A9F\u0AAE", verb: "\u0AB9\u0ACB\u0AB5\u0ABE \u0A9C\u0ACB\u0A88\u0A8F" },
     map: { unit: "\u0A8F\u0AA8\u0ACD\u0A9F\u0ACD\u0AB0\u0AC0", verb: "\u0AB9\u0ACB\u0AB5\u0ABE \u0A9C\u0ACB\u0A88\u0A8F" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0A87\u0AA8\u0AAA\u0AC1\u0A9F",
@@ -35417,10 +35418,10 @@ var error20 = () => {
     const gender = e?.gender ?? "m";
     return gender === "f" ? "\u05E6\u05E8\u05D9\u05DB\u05D4 \u05DC\u05D4\u05D9\u05D5\u05EA" : "\u05E6\u05E8\u05D9\u05DA \u05DC\u05D4\u05D9\u05D5\u05EA";
   };
-  const getSizing = (origin) => {
-    if (!origin)
+  const getSizing = (origin2) => {
+    if (!origin2)
       return null;
-    return Sizable[origin] ?? null;
+    return Sizable[origin2] ?? null;
   };
   const FormatDictionary = {
     regex: { label: "\u05E7\u05DC\u05D8", gender: "m" },
@@ -35585,8 +35586,8 @@ var error21 = () => {
     set: { unit: "\u0924\u0924\u094D\u0935", verb: "\u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F" },
     map: { unit: "\u092A\u094D\u0930\u0935\u093F\u0937\u094D\u091F\u093F\u092F\u093E\u0901", verb: "\u0930\u0916\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0907\u0928\u092A\u0941\u091F",
@@ -35696,8 +35697,8 @@ var error22 = () => {
     array: { unit: "stavki", verb: "imati" },
     set: { unit: "stavki", verb: "imati" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "unos",
@@ -35768,19 +35769,19 @@ var error22 = () => {
       case "too_big": {
         const adj = issue2.inclusive ? "<=" : "<";
         const sizing = getSizing(issue2.origin);
-        const origin = TypeDictionary[issue2.origin] ?? issue2.origin;
+        const origin2 = TypeDictionary[issue2.origin] ?? issue2.origin;
         if (sizing)
-          return `Preveliko: o\u010Dekivano da ${origin ?? "vrijednost"} ima ${adj}${issue2.maximum.toString()} ${sizing.unit ?? "elemenata"}`;
-        return `Preveliko: o\u010Dekivano da ${origin ?? "vrijednost"} bude ${adj}${issue2.maximum.toString()}`;
+          return `Preveliko: o\u010Dekivano da ${origin2 ?? "vrijednost"} ima ${adj}${issue2.maximum.toString()} ${sizing.unit ?? "elemenata"}`;
+        return `Preveliko: o\u010Dekivano da ${origin2 ?? "vrijednost"} bude ${adj}${issue2.maximum.toString()}`;
       }
       case "too_small": {
         const adj = issue2.inclusive ? ">=" : ">";
         const sizing = getSizing(issue2.origin);
-        const origin = TypeDictionary[issue2.origin] ?? issue2.origin;
+        const origin2 = TypeDictionary[issue2.origin] ?? issue2.origin;
         if (sizing) {
-          return `Premalo: o\u010Dekivano da ${origin} ima ${adj}${issue2.minimum.toString()} ${sizing.unit}`;
+          return `Premalo: o\u010Dekivano da ${origin2} ima ${adj}${issue2.minimum.toString()} ${sizing.unit}`;
         }
-        return `Premalo: o\u010Dekivano da ${origin} bude ${adj}${issue2.minimum.toString()}`;
+        return `Premalo: o\u010Dekivano da ${origin2} bude ${adj}${issue2.minimum.toString()}`;
       }
       case "invalid_format": {
         const _issue = issue2;
@@ -35824,8 +35825,8 @@ var error23 = () => {
     set: { unit: "elem", verb: "legyen" },
     map: { unit: "elem", verb: "legyen" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "bemenet",
@@ -35978,8 +35979,8 @@ var error24 = () => {
       verb: "\u0578\u0582\u0576\u0565\u0576\u0561\u056C"
     }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0574\u0578\u0582\u057F\u0584",
@@ -36097,8 +36098,8 @@ var error25 = () => {
     set: { unit: "item", verb: "memiliki" },
     map: { unit: "item", verb: "memiliki" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "input",
@@ -36209,8 +36210,8 @@ var error26 = () => {
     set: { unit: "hluti", verb: "a\xF0 hafa" },
     map: { unit: "hluti", verb: "a\xF0 hafa" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "gildi",
@@ -36324,8 +36325,8 @@ var error27 = () => {
     set: { unit: "elementi", verb: "avere" },
     map: { unit: "elementi", verb: "avere" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "input",
@@ -36438,8 +36439,8 @@ var error28 = () => {
     set: { unit: "\u8981\u7D20", verb: "\u3067\u3042\u308B" },
     map: { unit: "\u8981\u7D20", verb: "\u3067\u3042\u308B" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u5165\u529B\u5024",
@@ -36551,8 +36552,8 @@ var error29 = () => {
     set: { unit: "\u10D4\u10DA\u10D4\u10DB\u10D4\u10DC\u10E2\u10D8", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" },
     map: { unit: "\u10D4\u10DA\u10D4\u10DB\u10D4\u10DC\u10E2\u10D8", verb: "\u10E3\u10DC\u10D3\u10D0 \u10E8\u10D4\u10D8\u10EA\u10D0\u10D5\u10D3\u10D4\u10E1" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u10E8\u10D4\u10E7\u10D5\u10D0\u10DC\u10D0",
@@ -36669,8 +36670,8 @@ var error30 = () => {
     set: { unit: "\u1792\u17B6\u178F\u17BB", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" },
     map: { unit: "\u1792\u17B6\u178F\u17BB", verb: "\u1782\u17BD\u179A\u1798\u17B6\u1793" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u1791\u17B7\u1793\u17D2\u1793\u1793\u17D0\u1799\u1794\u1789\u17D2\u1785\u17BC\u179B",
@@ -36790,8 +36791,8 @@ var error31 = () => {
     set: { unit: "\u0CB5\u0CB8\u0CCD\u0CA4\u0CC1\u0C97\u0CB3\u0CC1", verb: "\u0CB9\u0CCA\u0C82\u0CA6\u0CB2\u0CC1" },
     map: { unit: "entries", verb: "\u0CB9\u0CCA\u0C82\u0CA6\u0CB2\u0CC1" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0C87\u0CA8\u0CCD\u0CAA\u0CC1\u0C9F\u0CCD",
@@ -36906,8 +36907,8 @@ var error32 = () => {
     set: { unit: "\uAC1C", verb: "to have" },
     map: { unit: "\uAC1C", verb: "to have" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\uC785\uB825",
@@ -37099,8 +37100,8 @@ var error33 = () => {
       }
     }
   };
-  function getSizing(origin, unitType, inclusive, targetShouldBe) {
-    const result = Sizable[origin] ?? null;
+  function getSizing(origin2, unitType, inclusive, targetShouldBe) {
+    const result = Sizable[origin2] ?? null;
     if (result === null)
       return result;
     return {
@@ -37171,20 +37172,20 @@ var error33 = () => {
           return `Privalo b\u016Bti ${stringifyPrimitive(issue2.values[0])}`;
         return `Privalo b\u016Bti vienas i\u0161 ${joinValues(issue2.values, "|")} pasirinkim\u0173`;
       case "too_big": {
-        const origin = TypeDictionary[issue2.origin] ?? issue2.origin;
+        const origin2 = TypeDictionary[issue2.origin] ?? issue2.origin;
         const sizing = getSizing(issue2.origin, getUnitTypeFromNumber(Number(issue2.maximum)), issue2.inclusive ?? false, "smaller");
         if (sizing?.verb)
-          return `${capitalizeFirstCharacter(origin ?? issue2.origin ?? "reik\u0161m\u0117")} ${sizing.verb} ${issue2.maximum.toString()} ${sizing.unit ?? "element\u0173"}`;
+          return `${capitalizeFirstCharacter(origin2 ?? issue2.origin ?? "reik\u0161m\u0117")} ${sizing.verb} ${issue2.maximum.toString()} ${sizing.unit ?? "element\u0173"}`;
         const adj = issue2.inclusive ? "ne didesnis kaip" : "ma\u017Eesnis kaip";
-        return `${capitalizeFirstCharacter(origin ?? issue2.origin ?? "reik\u0161m\u0117")} turi b\u016Bti ${adj} ${issue2.maximum.toString()} ${sizing?.unit}`;
+        return `${capitalizeFirstCharacter(origin2 ?? issue2.origin ?? "reik\u0161m\u0117")} turi b\u016Bti ${adj} ${issue2.maximum.toString()} ${sizing?.unit}`;
       }
       case "too_small": {
-        const origin = TypeDictionary[issue2.origin] ?? issue2.origin;
+        const origin2 = TypeDictionary[issue2.origin] ?? issue2.origin;
         const sizing = getSizing(issue2.origin, getUnitTypeFromNumber(Number(issue2.minimum)), issue2.inclusive ?? false, "bigger");
         if (sizing?.verb)
-          return `${capitalizeFirstCharacter(origin ?? issue2.origin ?? "reik\u0161m\u0117")} ${sizing.verb} ${issue2.minimum.toString()} ${sizing.unit ?? "element\u0173"}`;
+          return `${capitalizeFirstCharacter(origin2 ?? issue2.origin ?? "reik\u0161m\u0117")} ${sizing.verb} ${issue2.minimum.toString()} ${sizing.unit ?? "element\u0173"}`;
         const adj = issue2.inclusive ? "ne ma\u017Eesnis kaip" : "didesnis kaip";
-        return `${capitalizeFirstCharacter(origin ?? issue2.origin ?? "reik\u0161m\u0117")} turi b\u016Bti ${adj} ${issue2.minimum.toString()} ${sizing?.unit}`;
+        return `${capitalizeFirstCharacter(origin2 ?? issue2.origin ?? "reik\u0161m\u0117")} turi b\u016Bti ${adj} ${issue2.minimum.toString()} ${sizing?.unit}`;
       }
       case "invalid_format": {
         const _issue = issue2;
@@ -37208,8 +37209,8 @@ var error33 = () => {
       case "invalid_union":
         return "Klaidinga \u012Fvestis";
       case "invalid_element": {
-        const origin = TypeDictionary[issue2.origin] ?? issue2.origin;
-        return `${capitalizeFirstCharacter(origin ?? issue2.origin ?? "reik\u0161m\u0117")} turi klaiding\u0105 \u012Fvest\u012F`;
+        const origin2 = TypeDictionary[issue2.origin] ?? issue2.origin;
+        return `${capitalizeFirstCharacter(origin2 ?? issue2.origin ?? "reik\u0161m\u0117")} turi klaiding\u0105 \u012Fvest\u012F`;
       }
       default:
         return "Klaidinga \u012Fvestis";
@@ -37231,8 +37232,8 @@ var error34 = () => {
     set: { unit: "\u0441\u0442\u0430\u0432\u043A\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" },
     map: { unit: "\u0441\u0442\u0430\u0432\u043A\u0438", verb: "\u0434\u0430 \u0438\u043C\u0430\u0430\u0442" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0432\u043D\u0435\u0441",
@@ -37346,8 +37347,8 @@ var error35 = () => {
     set: { unit: "elemen", verb: "mempunyai" },
     map: { unit: "elemen", verb: "mempunyai" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "input",
@@ -37459,8 +37460,8 @@ var error36 = () => {
     set: { unit: "\u0924\u0924\u094D\u0935", verb: "\u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B" },
     map: { unit: "\u092A\u094D\u0930\u0935\u093F\u0937\u094D\u091F\u093F", verb: "\u0939\u0941\u0928\u0941\u092A\u0930\u094D\u091B" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0907\u0928\u092A\u0941\u091F",
@@ -37571,8 +37572,8 @@ var error37 = () => {
     set: { unit: "elementen", verb: "heeft" },
     map: { unit: "elementen", verb: "heeft" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "invoer",
@@ -37687,8 +37688,8 @@ var error38 = () => {
     set: { unit: "element", verb: "\xE5 innehalde" },
     map: { unit: "element", verb: "\xE5 innehalde" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "input",
@@ -37801,8 +37802,8 @@ var error39 = () => {
     set: { unit: "elementer", verb: "\xE5 inneholde" },
     map: { unit: "elementer", verb: "\xE5 inneholde" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "input",
@@ -37915,8 +37916,8 @@ var error40 = () => {
     set: { unit: "unsur", verb: "olmal\u0131d\u0131r" },
     map: { unit: "unsur", verb: "olmal\u0131d\u0131r" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "giren",
@@ -38030,8 +38031,8 @@ var error41 = () => {
     set: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" },
     map: { unit: "\u062A\u0648\u06A9\u064A", verb: "\u0648\u0644\u0631\u064A" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0648\u0631\u0648\u062F\u064A",
@@ -38150,8 +38151,8 @@ var error42 = () => {
     set: { unit: "element\xF3w", verb: "mie\u0107" },
     map: { unit: "element\xF3w", verb: "mie\u0107" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "wyra\u017Cenie",
@@ -38265,8 +38266,8 @@ var error43 = () => {
     set: { unit: "elementos" },
     map: { unit: "entradas" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "a entrada",
@@ -38409,8 +38410,8 @@ var error44 = () => {
     set: { unit: "elementos" },
     map: { unit: "entradas" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "a entrada",
@@ -38554,8 +38555,8 @@ var error45 = () => {
     set: { unit: "elemente", verb: "s\u0103 aib\u0103" },
     map: { unit: "intr\u0103ri", verb: "s\u0103 aib\u0103" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "intrare",
@@ -38727,8 +38728,8 @@ var error46 = () => {
       verb: "\u0438\u043C\u0435\u0442\u044C"
     }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0432\u0432\u043E\u0434",
@@ -38846,8 +38847,8 @@ var error47 = () => {
     set: { unit: "prvkov", verb: "ma\u0165" },
     map: { unit: "polo\u017Eiek", verb: "ma\u0165" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "regul\xE1rny v\xFDraz",
@@ -38963,8 +38964,8 @@ var error48 = () => {
     set: { unit: "elementov", verb: "imeti" },
     map: { unit: "elementov", verb: "imeti" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "vnos",
@@ -39078,8 +39079,8 @@ var error49 = () => {
     set: { unit: "objekt", verb: "att inneh\xE5lla" },
     map: { unit: "objekt", verb: "att inneh\xE5lla" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "regulj\xE4rt uttryck",
@@ -39194,8 +39195,8 @@ var error50 = () => {
     set: { unit: "\u0B89\u0BB1\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" },
     map: { unit: "\u0B89\u0BB1\u0BC1\u0BAA\u0BCD\u0BAA\u0BC1\u0B95\u0BB3\u0BCD", verb: "\u0B95\u0BCA\u0BA3\u0BCD\u0B9F\u0BBF\u0BB0\u0BC1\u0B95\u0BCD\u0B95 \u0BB5\u0BC7\u0BA3\u0BCD\u0B9F\u0BC1\u0BAE\u0BCD" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0B89\u0BB3\u0BCD\u0BB3\u0BC0\u0B9F\u0BC1",
@@ -39310,8 +39311,8 @@ var error51 = () => {
     set: { unit: "\u0443\u043D\u0441\u0443\u0440", verb: "\u0434\u043E\u0448\u0442\u0430 \u0431\u043E\u0448\u0430\u0434" },
     map: { unit: "\u0441\u0430\u0431\u0442", verb: "\u0434\u043E\u0448\u0442\u0430 \u0431\u043E\u0448\u0430\u0434" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0432\u0443\u0440\u0443\u0434",
@@ -39427,8 +39428,8 @@ var error52 = () => {
     set: { unit: "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" },
     map: { unit: "\u0E23\u0E32\u0E22\u0E01\u0E32\u0E23", verb: "\u0E04\u0E27\u0E23\u0E21\u0E35" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0E02\u0E49\u0E2D\u0E21\u0E39\u0E25\u0E17\u0E35\u0E48\u0E1B\u0E49\u0E2D\u0E19",
@@ -39543,8 +39544,8 @@ var error53 = () => {
     set: { unit: "elementler", verb: "bolmaly" },
     map: { unit: "elementler", verb: "bolmaly" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "giri\u015F",
@@ -39651,8 +39652,8 @@ var error54 = () => {
     set: { unit: "\xF6\u011Fe", verb: "olmal\u0131" },
     map: { unit: "\xF6\u011Fe", verb: "olmal\u0131" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "girdi",
@@ -39762,8 +39763,8 @@ var error55 = () => {
     set: { unit: "\u0435\u043B\u0435\u043C\u0435\u043D\u0442\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" },
     map: { unit: "\u0435\u043B\u0435\u043C\u0435\u043D\u0442\u0456\u0432", verb: "\u043C\u0430\u0442\u0438\u043C\u0435" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0432\u0445\u0456\u0434\u043D\u0456 \u0434\u0430\u043D\u0456",
@@ -39881,8 +39882,8 @@ var error56 = () => {
     set: { unit: "\u0622\u0626\u0679\u0645\u0632", verb: "\u06C1\u0648\u0646\u0627" },
     map: { unit: "\u0622\u0626\u0679\u0645\u0632", verb: "\u06C1\u0648\u0646\u0627" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0627\u0646 \u067E\u0679",
@@ -39997,8 +39998,8 @@ var error57 = () => {
     set: { unit: "element", verb: "bo\u2018lishi kerak" },
     map: { unit: "yozuv", verb: "bo\u2018lishi kerak" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "kirish",
@@ -40111,8 +40112,8 @@ var error58 = () => {
     set: { unit: "ph\u1EA7n t\u1EED", verb: "c\xF3" },
     map: { unit: "ph\u1EA7n t\u1EED", verb: "c\xF3" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u0111\u1EA7u v\xE0o",
@@ -40225,8 +40226,8 @@ var error59 = () => {
     set: { unit: "\u9879", verb: "\u5305\u542B" },
     map: { unit: "\u9879", verb: "\u5305\u542B" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u8F93\u5165",
@@ -40340,8 +40341,8 @@ var error60 = () => {
     set: { unit: "\u9805\u76EE", verb: "\u64C1\u6709" },
     map: { unit: "\u9805\u76EE", verb: "\u64C1\u6709" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u8F38\u5165",
@@ -40453,8 +40454,8 @@ var error61 = () => {
     set: { unit: "nkan", verb: "n\xED" },
     map: { unit: "nkan", verb: "n\xED" }
   };
-  function getSizing(origin) {
-    return Sizable[origin] ?? null;
+  function getSizing(origin2) {
+    return Sizable[origin2] ?? null;
   }
   const FormatDictionary = {
     regex: "\u1EB9\u0300r\u1ECD \xECb\xE1w\u1ECDl\xE9",
@@ -40630,14 +40631,14 @@ function compileValidator(schema2, parser) {
     return parser;
   }
 }
-function compile(schema2, options2) {
+function compile(schema2, options3) {
   try {
     const parser = compileFn(schema2);
     const clone2 = withParser(schema2, parser);
     clone2._zod.bag.validator = compileValidator(schema2, parser);
     return clone2;
   } catch (err) {
-    if (options2?.strict)
+    if (options3?.strict)
       throw err;
     return schema2;
   }
@@ -40697,7 +40698,7 @@ function installCompiledUserMethods(target, source, parser) {
     };
   }
 }
-function compileFn(schema2, options2) {
+function compileFn(schema2, options3) {
   let recursive2 = true;
   try {
     recursive2 = isRecursiveSchema(schema2);
@@ -40713,12 +40714,12 @@ function compileFn(schema2, options2) {
     definite: true
   };
   const doc = new Doc(["input"]);
-  const outputAccessor = generateCheck(doc, ctx, schema2, "input", !options2?.assertOnly);
+  const outputAccessor = generateCheck(doc, ctx, schema2, "input", !options3?.assertOnly);
   doc.write(outputAccessor === null ? `return true;` : `return ${outputAccessor};`);
   const constantNames = ["INVALID", ...ctx.constants.keys()];
   const constantValues = [INVALID2, ...ctx.constants.values()];
   const code = doc.content.join("\n");
-  const fullCode = options2?.debug ? constantNames.length > 0 ? `// Constants: ${constantNames.join(", ")}
+  const fullCode = options3?.debug ? constantNames.length > 0 ? `// Constants: ${constantNames.join(", ")}
 ${code}` : code : "";
   const F = Function;
   const factoryCode = `return (input) => {
@@ -40731,7 +40732,7 @@ ${code}
   } catch (err) {
     throw new ZodCompileUnsupportedError(`this schema (generated code failed to evaluate: ${err.message})`);
   }
-  if (options2?.debug) {
+  if (options3?.debug) {
     fn.code = fullCode;
   }
   fn.definite = ctx.definite;
@@ -41838,31 +41839,31 @@ function getTupleOptStart2(items, key2) {
 }
 function generateUnionCheck(doc, ctx, schema2, accessor) {
   const def = schema2._zod.def;
-  const options2 = def.options;
+  const options3 = def.options;
   if (def.discriminator) {
     return generateDiscriminatedUnionCheck(doc, ctx, def, accessor);
   }
   if (def.inclusive === false) {
     throw new ZodCompileUnsupportedError("exclusive unions (z.xor)");
   }
-  if (options2.length === 0) {
+  if (options3.length === 0) {
     doc.write("return INVALID;");
     return accessor;
   }
-  if (options2.length === 1) {
-    return generateCheck(doc, ctx, options2[0], accessor);
+  if (options3.length === 1) {
+    return generateCheck(doc, ctx, options3[0], accessor);
   }
-  const allLiterals = options2.every((opt) => opt._zod.def.type === "literal" && !opt._zod.def.checks?.length);
+  const allLiterals = options3.every((opt) => opt._zod.def.type === "literal" && !opt._zod.def.checks?.length);
   if (allLiterals) {
-    const values = new Set(options2.flatMap((opt) => opt._zod.def.values));
+    const values = new Set(options3.flatMap((opt) => opt._zod.def.values));
     const valuesConst = addConstant(ctx, values);
     doc.write(`if (!${valuesConst}.has(${accessor})) return INVALID;`);
     return accessor;
   }
   const outputVar = newVar(ctx);
   doc.write(`let ${outputVar};`);
-  for (let i = 0; i < options2.length; i++) {
-    const opt = options2[i];
+  for (let i = 0; i < options3.length; i++) {
+    const opt = options3[i];
     if (i === 0) {
       doc.write(`${outputVar} = (() => {`);
     } else {
@@ -42933,26 +42934,26 @@ function _array(Class2, element, params) {
   });
 }
 // @__NO_SIDE_EFFECTS__
-function _union(Class2, options2, params) {
+function _union(Class2, options3, params) {
   return new Class2({
     type: "union",
-    options: options2,
+    options: options3,
     ...normalizeParams(params)
   });
 }
-function _xor(Class2, options2, params) {
+function _xor(Class2, options3, params) {
   return new Class2({
     type: "union",
-    options: options2,
+    options: options3,
     inclusive: false,
     ...normalizeParams(params)
   });
 }
 // @__NO_SIDE_EFFECTS__
-function _discriminatedUnion(Class2, discriminator, options2, params) {
+function _discriminatedUnion(Class2, discriminator, options3, params) {
   return new Class2({
     type: "union",
-    options: options2,
+    options: options3,
     discriminator,
     ...normalizeParams(params)
   });
@@ -43474,11 +43475,11 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     ctx.sharedDefsExtractedFor = ctx.external;
 }
 function compactTypeUnion(schema2) {
-  const options2 = schema2.anyOf;
-  if (!Array.isArray(options2) || options2.length === 0 || schema2.type !== void 0)
+  const options3 = schema2.anyOf;
+  if (!Array.isArray(options3) || options3.length === 0 || schema2.type !== void 0)
     return;
   const types = [];
-  for (const option of options2) {
+  for (const option of options3) {
     if (!option || typeof option !== "object")
       return;
     compactTypeUnion(option);
@@ -44182,14 +44183,14 @@ var objectProcessor = (schema2, ctx, _json, params) => {
 var unionProcessor = (schema2, ctx, json2, params) => {
   const def = schema2._zod.def;
   const isExclusive = def.inclusive === false;
-  const options2 = def.options.map((x, i) => processSchema(x, ctx, {
+  const options3 = def.options.map((x, i) => processSchema(x, ctx, {
     ...params,
     path: [...params.path, isExclusive ? "oneOf" : "anyOf", i]
   }));
   if (isExclusive) {
-    json2.oneOf = options2;
+    json2.oneOf = options3;
   } else {
-    json2.anyOf = options2;
+    json2.anyOf = options3;
   }
 };
 var intersectionProcessor = (schema2, ctx, json2, params) => {
@@ -44708,21 +44709,21 @@ function visit(schema2, fnOrHandlers) {
     const h = fnOrHandlers[node2._zod.def.type];
     return h ? h(node2, rewritten) : node2;
   };
-  const cache = /* @__PURE__ */ new Map();
-  function run3(s) {
-    const cached2 = cache.get(s);
+  const cache2 = /* @__PURE__ */ new Map();
+  function run4(s) {
+    const cached2 = cache2.get(s);
     if (cached2 === RESOLVING) {
       return new $ZodLazy({
         type: "lazy",
-        getter: () => cache.get(s)
+        getter: () => cache2.get(s)
       });
     }
     if (cached2 !== void 0)
       return cached2;
-    cache.set(s, RESOLVING);
+    cache2.set(s, RESOLVING);
     const inner = mapInner(s);
     const mapped = fn(inner, inner !== s);
-    cache.set(s, mapped);
+    cache2.set(s, mapped);
     return mapped;
   }
   function mapInner(s) {
@@ -44735,21 +44736,21 @@ function visit(schema2, fnOrHandlers) {
         let changed = false;
         const newShape = {};
         for (const k of keys3) {
-          const mapped = run3(oldShape[k]);
+          const mapped = run4(oldShape[k]);
           if (mapped !== oldShape[k])
             changed = true;
           newShape[k] = mapped;
         }
         let newCatchall = def.catchall;
         if (def.catchall) {
-          newCatchall = run3(def.catchall);
+          newCatchall = run4(def.catchall);
           if (newCatchall !== def.catchall)
             changed = true;
         }
         return changed ? clone(s, { ...def, shape: newShape, catchall: newCatchall }) : s;
       }
       case "array": {
-        const mapped = run3(def.element);
+        const mapped = run4(def.element);
         return mapped === def.element ? s : clone(s, { ...def, element: mapped });
       }
       case "tuple": {
@@ -44757,14 +44758,14 @@ function visit(schema2, fnOrHandlers) {
         let changed = false;
         const newItems = [];
         for (const item of oldItems) {
-          const mapped = run3(item);
+          const mapped = run4(item);
           if (mapped !== item)
             changed = true;
           newItems.push(mapped);
         }
         let newRest = def.rest;
         if (def.rest) {
-          newRest = run3(def.rest);
+          newRest = run4(def.rest);
           if (newRest !== def.rest)
             changed = true;
         }
@@ -44772,12 +44773,12 @@ function visit(schema2, fnOrHandlers) {
       }
       case "record":
       case "map": {
-        const newKey = run3(def.keyType);
-        const newVal = run3(def.valueType);
+        const newKey = run4(def.keyType);
+        const newVal = run4(def.valueType);
         return newKey === def.keyType && newVal === def.valueType ? s : clone(s, { ...def, keyType: newKey, valueType: newVal });
       }
       case "set": {
-        const newVal = run3(def.valueType);
+        const newVal = run4(def.valueType);
         return newVal === def.valueType ? s : clone(s, { ...def, valueType: newVal });
       }
       case "union": {
@@ -44785,7 +44786,7 @@ function visit(schema2, fnOrHandlers) {
         let changed = false;
         const newOptions = [];
         for (const opt of oldOptions) {
-          const mapped = run3(opt);
+          const mapped = run4(opt);
           if (mapped !== opt)
             changed = true;
           newOptions.push(mapped);
@@ -44793,8 +44794,8 @@ function visit(schema2, fnOrHandlers) {
         return changed ? clone(s, { ...def, options: newOptions }) : s;
       }
       case "intersection": {
-        const newLeft = run3(def.left);
-        const newRight = run3(def.right);
+        const newLeft = run4(def.left);
+        const newRight = run4(def.right);
         return newLeft === def.left && newRight === def.right ? s : clone(s, { ...def, left: newLeft, right: newRight });
       }
       case "optional":
@@ -44806,23 +44807,23 @@ function visit(schema2, fnOrHandlers) {
       case "nonoptional":
       case "promise":
       case "success": {
-        const newInner = run3(def.innerType);
+        const newInner = run4(def.innerType);
         return newInner === def.innerType ? s : clone(s, { ...def, innerType: newInner });
       }
       case "pipe": {
-        const newIn = run3(def.in);
-        const newOut = run3(def.out);
+        const newIn = run4(def.in);
+        const newOut = run4(def.out);
         return newIn === def.in && newOut === def.out ? s : clone(s, { ...def, in: newIn, out: newOut });
       }
       case "function": {
-        const newInput = run3(def.input);
-        const newOutput = run3(def.output);
+        const newInput = run4(def.input);
+        const newOutput = run4(def.output);
         return newInput === def.input && newOutput === def.output ? s : clone(s, { ...def, input: newInput, output: newOutput });
       }
       case "lazy": {
         const original = def.getter;
         const { _cachedInner, ...rest } = def;
-        return clone(s, { ...rest, getter: () => run3(original()) });
+        return clone(s, { ...rest, getter: () => run4(original()) });
       }
       // A leaf by choice: `parts` are regex fragments, not data positions.
       case "template_literal":
@@ -44853,7 +44854,7 @@ function visit(schema2, fnOrHandlers) {
       }
     }
   }
-  return run3(schema2);
+  return run4(schema2);
 }
 
 // node_modules/.pnpm/@modelcontextprotocol+sdk@1.32.1_zod@4.6.7/node_modules/@modelcontextprotocol/sdk/dist/esm/server/zod-compat.js
@@ -44940,11 +44941,11 @@ function normalizeObjectSchema(schema2) {
   }
   return void 0;
 }
-function getDotPath(path33) {
-  if (path33.length === 0) {
+function getDotPath(path34) {
+  if (path34.length === 0) {
     return "object root";
   }
-  return path33.reduce((acc, seg, index) => {
+  return path34.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -46447,10 +46448,10 @@ var ZodUnion2 = /* @__PURE__ */ $constructor("ZodUnion", (inst, def) => {
   inst._zod.processJSONSchema = (ctx, json2, params) => unionProcessor(inst, ctx, json2, params);
   inst.options = def.options;
 });
-function union(options2, params) {
+function union(options3, params) {
   return new ZodUnion2({
     type: "union",
-    options: options2,
+    options: options3,
     ...util_exports.normalizeParams(params)
   });
 }
@@ -46460,10 +46461,10 @@ var ZodXor = /* @__PURE__ */ $constructor("ZodXor", (inst, def) => {
   inst._zod.processJSONSchema = (ctx, json2, params) => unionProcessor(inst, ctx, json2, params);
   inst.options = def.options;
 });
-function xor(options2, params) {
+function xor(options3, params) {
   return new ZodXor({
     type: "union",
-    options: options2,
+    options: options3,
     inclusive: false,
     ...util_exports.normalizeParams(params)
   });
@@ -46472,10 +46473,10 @@ var ZodDiscriminatedUnion2 = /* @__PURE__ */ $constructor("ZodDiscriminatedUnion
   ZodUnion2.init(inst, def);
   $ZodDiscriminatedUnion.init(inst, def);
 });
-function discriminatedUnion(discriminator, options2, params) {
+function discriminatedUnion(discriminator, options3, params) {
   return new ZodDiscriminatedUnion2({
     type: "union",
-    options: options2,
+    options: options3,
     discriminator,
     ...util_exports.normalizeParams(params)
   });
@@ -47171,13 +47172,13 @@ function resolveRef(ref, ctx) {
   if (!ref.startsWith("#")) {
     throw new Error("External $ref is not supported, only local refs (#/...) are allowed");
   }
-  const path33 = ref.slice(1).split("/").filter(Boolean);
-  if (path33.length === 0) {
+  const path34 = ref.slice(1).split("/").filter(Boolean);
+  if (path34.length === 0) {
     return ctx.rootSchema;
   }
   const defsKey = ctx.version === "draft-2020-12" ? "$defs" : "definitions";
-  if (path33[0] === defsKey) {
-    const key2 = path33[1] === void 0 ? void 0 : decodeJSONPointerSegment(path33[1]);
+  if (path34[0] === defsKey) {
+    const key2 = path34[1] === void 0 ? void 0 : decodeJSONPointerSegment(path34[1]);
     if (!key2 || !ctx.defs[key2]) {
       throw new Error(`Reference not found: ${ref}`);
     }
@@ -47707,13 +47708,13 @@ function convertSchema(schema2, ctx) {
   let baseSchema = convertBaseSchema(schema2, ctx);
   const hasExplicitType = schema2.type || schema2.enum !== void 0 || schema2.const !== void 0;
   if (schema2.anyOf && Array.isArray(schema2.anyOf)) {
-    const options2 = schema2.anyOf.map((s) => convertSchema(s, ctx));
-    const anyOfUnion = z.union(options2);
+    const options3 = schema2.anyOf.map((s) => convertSchema(s, ctx));
+    const anyOfUnion = z.union(options3);
     baseSchema = hasExplicitType ? z.intersection(baseSchema, anyOfUnion) : anyOfUnion;
   }
   if (schema2.oneOf && Array.isArray(schema2.oneOf)) {
-    const options2 = schema2.oneOf.map((s) => convertSchema(s, ctx));
-    const oneOfUnion = z.xor(options2);
+    const options3 = schema2.oneOf.map((s) => convertSchema(s, ctx));
+    const oneOfUnion = z.xor(options3);
     baseSchema = hasExplicitType ? z.intersection(baseSchema, oneOfUnion) : oneOfUnion;
   }
   if (schema2.allOf && Array.isArray(schema2.allOf)) {
@@ -47791,10 +47792,10 @@ function fromJSONSchema(schema2, params) {
   } catch {
     throw new Error("fromJSONSchema input is not valid JSON (possibly cyclic); use $defs/$ref for recursive schemas");
   }
-  const version3 = detectVersion(normalized, params?.defaultTarget);
+  const version4 = detectVersion(normalized, params?.defaultTarget);
   const defs = normalized.$defs || normalized.definitions || {};
   const ctx = {
-    version: version3,
+    version: version4,
     defs,
     refs: /* @__PURE__ */ new Map(),
     processing: /* @__PURE__ */ new Set(),
@@ -49433,17 +49434,17 @@ var defaultOptions = {
   nameStrategy: "ref",
   openAiAnyTypeName: "OpenAiAnyType"
 };
-var getDefaultOptions = (options2) => typeof options2 === "string" ? {
+var getDefaultOptions = (options3) => typeof options3 === "string" ? {
   ...defaultOptions,
-  name: options2
+  name: options3
 } : {
   ...defaultOptions,
-  ...options2
+  ...options3
 };
 
 // node_modules/.pnpm/zod-to-json-schema@3.25.2_zod@4.6.7/node_modules/zod-to-json-schema/dist/esm/Refs.js
-var getRefs = (options2) => {
-  const _options = getDefaultOptions(options2);
+var getRefs = (options3) => {
+  const _options = getDefaultOptions(options3);
   const currentPath = _options.name !== void 0 ? [..._options.basePath, _options.definitionPath, _options.name] : _options.basePath;
   return {
     ..._options,
@@ -50180,17 +50181,17 @@ var primitiveMappings = {
 function parseUnionDef(def, refs) {
   if (refs.target === "openApi3")
     return asAnyOf(def, refs);
-  const options2 = def.options instanceof Map ? Array.from(def.options.values()) : def.options;
-  if (options2.every((x) => x._def.typeName in primitiveMappings && (!x._def.checks || !x._def.checks.length))) {
-    const types = options2.reduce((types2, x) => {
+  const options3 = def.options instanceof Map ? Array.from(def.options.values()) : def.options;
+  if (options3.every((x) => x._def.typeName in primitiveMappings && (!x._def.checks || !x._def.checks.length))) {
+    const types = options3.reduce((types2, x) => {
       const type = primitiveMappings[x._def.typeName];
       return type && !types2.includes(type) ? [...types2, type] : types2;
     }, []);
     return {
       type: types.length > 1 ? types : types[0]
     };
-  } else if (options2.every((x) => x._def.typeName === "ZodLiteral" && !x.description)) {
-    const types = options2.reduce((acc, x) => {
+  } else if (options3.every((x) => x._def.typeName === "ZodLiteral" && !x.description)) {
+    const types = options3.reduce((acc, x) => {
       const type = typeof x._def.value;
       switch (type) {
         case "string":
@@ -50209,19 +50210,19 @@ function parseUnionDef(def, refs) {
           return acc;
       }
     }, []);
-    if (types.length === options2.length) {
+    if (types.length === options3.length) {
       const uniqueTypes = types.filter((x, i, a) => a.indexOf(x) === i);
       return {
         type: uniqueTypes.length > 1 ? uniqueTypes : uniqueTypes[0],
-        enum: options2.reduce((acc, x) => {
+        enum: options3.reduce((acc, x) => {
           return acc.includes(x._def.value) ? acc : [...acc, x._def.value];
         }, [])
       };
     }
-  } else if (options2.every((x) => x._def.typeName === "ZodEnum")) {
+  } else if (options3.every((x) => x._def.typeName === "ZodEnum")) {
     return {
       type: "string",
-      enum: options2.reduce((acc, x) => [
+      enum: options3.reduce((acc, x) => [
         ...acc,
         ...x._def.values.filter((x2) => !acc.includes(x2))
       ], [])
@@ -50630,21 +50631,21 @@ var addMeta = (def, refs, jsonSchema) => {
 };
 
 // node_modules/.pnpm/zod-to-json-schema@3.25.2_zod@4.6.7/node_modules/zod-to-json-schema/dist/esm/zodToJsonSchema.js
-var zodToJsonSchema = (schema2, options2) => {
-  const refs = getRefs(options2);
-  let definitions = typeof options2 === "object" && options2.definitions ? Object.entries(options2.definitions).reduce((acc, [name2, schema3]) => ({
+var zodToJsonSchema = (schema2, options3) => {
+  const refs = getRefs(options3);
+  let definitions = typeof options3 === "object" && options3.definitions ? Object.entries(options3.definitions).reduce((acc, [name2, schema3]) => ({
     ...acc,
     [name2]: parseDef(schema3._def, {
       ...refs,
       currentPath: [...refs.basePath, refs.definitionPath, name2]
     }, true) ?? parseAnyDef(refs)
   }), {}) : void 0;
-  const name = typeof options2 === "string" ? options2 : options2?.nameStrategy === "title" ? void 0 : options2?.name;
+  const name = typeof options3 === "string" ? options3 : options3?.nameStrategy === "title" ? void 0 : options3?.name;
   const main2 = parseDef(schema2._def, name === void 0 ? refs : {
     ...refs,
     currentPath: [...refs.basePath, refs.definitionPath, name]
   }, false) ?? parseAnyDef(refs);
-  const title = typeof options2 === "object" && options2.name !== void 0 && options2.nameStrategy === "title" ? options2.name : void 0;
+  const title = typeof options3 === "object" && options3.name !== void 0 && options3.nameStrategy === "title" ? options3.name : void 0;
   if (title !== void 0) {
     main2.title = title;
   }
@@ -51030,11 +51031,11 @@ var Protocol = class {
         }
         await this.notification(notification, notificationOptions);
       },
-      sendRequest: async (r, resultSchema, options2) => {
+      sendRequest: async (r, resultSchema, options3) => {
         if (abortController.signal.aborted) {
           throw new McpError(ErrorCode.ConnectionClosed, "Request was cancelled");
         }
-        const requestOptions = { ...options2, relatedRequestId: request2.id };
+        const requestOptions = { ...options3, relatedRequestId: request2.id };
         if (relatedTaskId && !requestOptions.relatedTask) {
           requestOptions.relatedTask = { taskId: relatedTaskId };
         }
@@ -51206,11 +51207,11 @@ var Protocol = class {
    *
    * @experimental Use `client.experimental.tasks.requestStream()` to access this method.
    */
-  async *requestStream(request2, resultSchema, options2) {
-    const { task } = options2 ?? {};
+  async *requestStream(request2, resultSchema, options3) {
+    const { task } = options3 ?? {};
     if (!task) {
       try {
-        const result = await this.request(request2, resultSchema, options2);
+        const result = await this.request(request2, resultSchema, options3);
         yield { type: "result", result };
       } catch (error62) {
         yield {
@@ -51222,7 +51223,7 @@ var Protocol = class {
     }
     let taskId;
     try {
-      const createResult = await this.request(request2, CreateTaskResultSchema, options2);
+      const createResult = await this.request(request2, CreateTaskResultSchema, options3);
       if (createResult.task) {
         taskId = createResult.task.taskId;
         yield { type: "taskCreated", task: createResult.task };
@@ -51230,11 +51231,11 @@ var Protocol = class {
         throw new McpError(ErrorCode.InternalError, "Task creation did not return a task");
       }
       while (true) {
-        const task2 = await this.getTask({ taskId }, options2);
+        const task2 = await this.getTask({ taskId }, options3);
         yield { type: "taskStatus", task: task2 };
         if (isTerminal(task2.status)) {
           if (task2.status === "completed") {
-            const result = await this.getTaskResult({ taskId }, resultSchema, options2);
+            const result = await this.getTaskResult({ taskId }, resultSchema, options3);
             yield { type: "result", result };
           } else if (task2.status === "failed") {
             yield {
@@ -51250,13 +51251,13 @@ var Protocol = class {
           return;
         }
         if (task2.status === "input_required") {
-          const result = await this.getTaskResult({ taskId }, resultSchema, options2);
+          const result = await this.getTaskResult({ taskId }, resultSchema, options3);
           yield { type: "result", result };
           return;
         }
         const pollInterval = task2.pollInterval ?? this._options?.defaultTaskPollInterval ?? 1e3;
         await new Promise((resolve) => setTimeout(resolve, pollInterval));
-        options2?.signal?.throwIfAborted();
+        options3?.signal?.throwIfAborted();
       }
     } catch (error62) {
       yield {
@@ -51270,8 +51271,8 @@ var Protocol = class {
    *
    * Do not use this method to emit notifications! Use notification() instead.
    */
-  request(request2, resultSchema, options2) {
-    const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options2 ?? {};
+  request(request2, resultSchema, options3) {
+    const { relatedRequestId, resumptionToken, onresumptiontoken, task, relatedTask } = options3 ?? {};
     return new Promise((resolve, reject) => {
       const earlyReject = (error62) => {
         reject(error62);
@@ -51291,15 +51292,15 @@ var Protocol = class {
           return;
         }
       }
-      options2?.signal?.throwIfAborted();
+      options3?.signal?.throwIfAborted();
       const messageId = this._requestMessageId++;
       const jsonrpcRequest = {
         ...request2,
         jsonrpc: "2.0",
         id: messageId
       };
-      if (options2?.onprogress) {
-        this._progressHandlers.set(messageId, options2.onprogress);
+      if (options3?.onprogress) {
+        this._progressHandlers.set(messageId, options3.onprogress);
         jsonrpcRequest.params = {
           ...request2.params,
           _meta: {
@@ -51339,7 +51340,7 @@ var Protocol = class {
         reject(error62);
       };
       this._responseHandlers.set(messageId, (response) => {
-        if (options2?.signal?.aborted) {
+        if (options3?.signal?.aborted) {
           return;
         }
         if (response instanceof Error) {
@@ -51356,12 +51357,12 @@ var Protocol = class {
           reject(error62);
         }
       });
-      options2?.signal?.addEventListener("abort", () => {
-        cancel(options2?.signal?.reason);
+      options3?.signal?.addEventListener("abort", () => {
+        cancel(options3?.signal?.reason);
       });
-      const timeout = options2?.timeout ?? DEFAULT_REQUEST_TIMEOUT_MSEC;
+      const timeout = options3?.timeout ?? DEFAULT_REQUEST_TIMEOUT_MSEC;
       const timeoutHandler = () => cancel(McpError.fromError(ErrorCode.RequestTimeout, "Request timed out", { timeout }));
-      this._setupTimeout(messageId, timeout, options2?.maxTotalTimeout, timeoutHandler, options2?.resetTimeoutOnProgress ?? false);
+      this._setupTimeout(messageId, timeout, options3?.maxTotalTimeout, timeoutHandler, options3?.resetTimeoutOnProgress ?? false);
       const relatedTaskId = relatedTask?.taskId;
       if (relatedTaskId) {
         const responseResolver = (response) => {
@@ -51394,42 +51395,42 @@ var Protocol = class {
    *
    * @experimental Use `client.experimental.tasks.getTask()` to access this method.
    */
-  async getTask(params, options2) {
-    return this.request({ method: "tasks/get", params }, GetTaskResultSchema, options2);
+  async getTask(params, options3) {
+    return this.request({ method: "tasks/get", params }, GetTaskResultSchema, options3);
   }
   /**
    * Retrieves the result of a completed task.
    *
    * @experimental Use `client.experimental.tasks.getTaskResult()` to access this method.
    */
-  async getTaskResult(params, resultSchema, options2) {
-    return this.request({ method: "tasks/result", params }, resultSchema, options2);
+  async getTaskResult(params, resultSchema, options3) {
+    return this.request({ method: "tasks/result", params }, resultSchema, options3);
   }
   /**
    * Lists tasks, optionally starting from a pagination cursor.
    *
    * @experimental Use `client.experimental.tasks.listTasks()` to access this method.
    */
-  async listTasks(params, options2) {
-    return this.request({ method: "tasks/list", params }, ListTasksResultSchema, options2);
+  async listTasks(params, options3) {
+    return this.request({ method: "tasks/list", params }, ListTasksResultSchema, options3);
   }
   /**
    * Cancels a specific task.
    *
    * @experimental Use `client.experimental.tasks.cancelTask()` to access this method.
    */
-  async cancelTask(params, options2) {
-    return this.request({ method: "tasks/cancel", params }, CancelTaskResultSchema, options2);
+  async cancelTask(params, options3) {
+    return this.request({ method: "tasks/cancel", params }, CancelTaskResultSchema, options3);
   }
   /**
    * Emits a notification, which is a one-way message that does not expect a response.
    */
-  async notification(notification, options2) {
+  async notification(notification, options3) {
     if (!this._transport) {
       throw new Error("Not connected");
     }
     this.assertNotificationCapability(notification.method);
-    const relatedTaskId = options2?.relatedTask?.taskId;
+    const relatedTaskId = options3?.relatedTask?.taskId;
     if (relatedTaskId) {
       const jsonrpcNotification2 = {
         ...notification,
@@ -51438,7 +51439,7 @@ var Protocol = class {
           ...notification.params,
           _meta: {
             ...notification.params?._meta || {},
-            [RELATED_TASK_META_KEY]: options2.relatedTask
+            [RELATED_TASK_META_KEY]: options3.relatedTask
           }
         }
       };
@@ -51450,7 +51451,7 @@ var Protocol = class {
       return;
     }
     const debouncedMethods = this._options?.debouncedNotificationMethods ?? [];
-    const canDebounce = debouncedMethods.includes(notification.method) && !notification.params && !options2?.relatedRequestId && !options2?.relatedTask;
+    const canDebounce = debouncedMethods.includes(notification.method) && !notification.params && !options3?.relatedRequestId && !options3?.relatedTask;
     if (canDebounce) {
       if (this._pendingDebouncedNotifications.has(notification.method)) {
         return;
@@ -51465,19 +51466,19 @@ var Protocol = class {
           ...notification,
           jsonrpc: "2.0"
         };
-        if (options2?.relatedTask) {
+        if (options3?.relatedTask) {
           jsonrpcNotification2 = {
             ...jsonrpcNotification2,
             params: {
               ...jsonrpcNotification2.params,
               _meta: {
                 ...jsonrpcNotification2.params?._meta || {},
-                [RELATED_TASK_META_KEY]: options2.relatedTask
+                [RELATED_TASK_META_KEY]: options3.relatedTask
               }
             }
           };
         }
-        this._transport?.send(jsonrpcNotification2, options2).catch((error62) => this._onerror(error62));
+        this._transport?.send(jsonrpcNotification2, options3).catch((error62) => this._onerror(error62));
       });
       return;
     }
@@ -51485,19 +51486,19 @@ var Protocol = class {
       ...notification,
       jsonrpc: "2.0"
     };
-    if (options2?.relatedTask) {
+    if (options3?.relatedTask) {
       jsonrpcNotification = {
         ...jsonrpcNotification,
         params: {
           ...jsonrpcNotification.params,
           _meta: {
             ...jsonrpcNotification.params?._meta || {},
-            [RELATED_TASK_META_KEY]: options2.relatedTask
+            [RELATED_TASK_META_KEY]: options3.relatedTask
           }
         }
       };
     }
-    await this._transport.send(jsonrpcNotification, options2);
+    await this._transport.send(jsonrpcNotification, options3);
   }
   /**
    * Registers a handler to invoke when this protocol object receives a request with the given method.
@@ -51797,8 +51798,8 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  requestStream(request2, resultSchema, options2) {
-    return this._server.requestStream(request2, resultSchema, options2);
+  requestStream(request2, resultSchema, options3) {
+    return this._server.requestStream(request2, resultSchema, options3);
   }
   /**
    * Sends a sampling request and returns an AsyncGenerator that yields response messages.
@@ -51843,7 +51844,7 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  createMessageStream(params, options2) {
+  createMessageStream(params, options3) {
     const clientCapabilities = this._server.getClientCapabilities();
     if ((params.tools || params.toolChoice) && !clientCapabilities?.sampling?.tools) {
       throw new Error("Client does not support sampling tools capability.");
@@ -51874,7 +51875,7 @@ var ExperimentalServerTasks = class {
     return this.requestStream({
       method: "sampling/createMessage",
       params
-    }, CreateMessageResultSchema, options2);
+    }, CreateMessageResultSchema, options3);
   }
   /**
    * Sends an elicitation request and returns an AsyncGenerator that yields response messages.
@@ -51918,7 +51919,7 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  elicitInputStream(params, options2) {
+  elicitInputStream(params, options3) {
     const clientCapabilities = this._server.getClientCapabilities();
     const mode = params.mode ?? "form";
     switch (mode) {
@@ -51939,7 +51940,7 @@ var ExperimentalServerTasks = class {
     return this.requestStream({
       method: "elicitation/create",
       params: normalizedParams
-    }, ElicitResultSchema, options2);
+    }, ElicitResultSchema, options3);
   }
   /**
    * Gets the current status of a task.
@@ -51950,8 +51951,8 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  async getTask(taskId, options2) {
-    return this._server.getTask({ taskId }, options2);
+  async getTask(taskId, options3) {
+    return this._server.getTask({ taskId }, options3);
   }
   /**
    * Retrieves the result of a completed task.
@@ -51963,8 +51964,8 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  async getTaskResult(taskId, resultSchema, options2) {
-    return this._server.getTaskResult({ taskId }, resultSchema, options2);
+  async getTaskResult(taskId, resultSchema, options3) {
+    return this._server.getTaskResult({ taskId }, resultSchema, options3);
   }
   /**
    * Lists tasks with optional pagination.
@@ -51975,8 +51976,8 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  async listTasks(cursor, options2) {
-    return this._server.listTasks(cursor ? { cursor } : void 0, options2);
+  async listTasks(cursor, options3) {
+    return this._server.listTasks(cursor ? { cursor } : void 0, options3);
   }
   /**
    * Cancels a running task.
@@ -51986,8 +51987,8 @@ var ExperimentalServerTasks = class {
    *
    * @experimental
    */
-  async cancelTask(taskId, options2) {
-    return this._server.cancelTask({ taskId }, options2);
+  async cancelTask(taskId, options3) {
+    return this._server.cancelTask({ taskId }, options3);
   }
 };
 
@@ -52031,8 +52032,8 @@ var Server = class extends Protocol {
   /**
    * Initializes this server with the given name and version information.
    */
-  constructor(_serverInfo, options2) {
-    super(options2);
+  constructor(_serverInfo, options3) {
+    super(options3);
     this._serverInfo = _serverInfo;
     this._loggingLevels = /* @__PURE__ */ new Map();
     this.LOG_LEVEL_SEVERITY = new Map(LoggingLevelSchema.options.map((level, index) => [level, index]));
@@ -52040,9 +52041,9 @@ var Server = class extends Protocol {
       const currentLevel = this._loggingLevels.get(sessionId);
       return currentLevel ? this.LOG_LEVEL_SEVERITY.get(level) < this.LOG_LEVEL_SEVERITY.get(currentLevel) : false;
     };
-    this._capabilities = options2?.capabilities ?? {};
-    this._instructions = options2?.instructions;
-    this._jsonSchemaValidator = options2?.jsonSchemaValidator ?? new AjvJsonSchemaValidator();
+    this._capabilities = options3?.capabilities ?? {};
+    this._instructions = options3?.instructions;
+    this._jsonSchemaValidator = options3?.jsonSchemaValidator ?? new AjvJsonSchemaValidator();
     this.setRequestHandler(InitializeRequestSchema, (request2) => this._oninitialize(request2));
     this.setNotificationHandler(InitializedNotificationSchema, () => this.oninitialized?.());
     if (this._capabilities.logging) {
@@ -52267,7 +52268,7 @@ var Server = class extends Protocol {
     return this.request({ method: "ping" }, EmptyResultSchema);
   }
   // Implementation
-  async createMessage(params, options2) {
+  async createMessage(params, options3) {
     if (params.tools || params.toolChoice) {
       if (!this._clientCapabilities?.sampling?.tools) {
         throw new Error("Client does not support sampling tools capability.");
@@ -52297,9 +52298,9 @@ var Server = class extends Protocol {
       }
     }
     if (params.tools) {
-      return this.request({ method: "sampling/createMessage", params }, CreateMessageResultWithToolsSchema, options2);
+      return this.request({ method: "sampling/createMessage", params }, CreateMessageResultWithToolsSchema, options3);
     }
-    return this.request({ method: "sampling/createMessage", params }, CreateMessageResultSchema, options2);
+    return this.request({ method: "sampling/createMessage", params }, CreateMessageResultSchema, options3);
   }
   /**
    * Creates an elicitation request for the given parameters.
@@ -52308,7 +52309,7 @@ var Server = class extends Protocol {
    * @param options Optional request options.
    * @returns The result of the elicitation request.
    */
-  async elicitInput(params, options2) {
+  async elicitInput(params, options3) {
     const mode = params.mode ?? "form";
     switch (mode) {
       case "url": {
@@ -52316,14 +52317,14 @@ var Server = class extends Protocol {
           throw new Error("Client does not support url elicitation.");
         }
         const urlParams = params;
-        return this.request({ method: "elicitation/create", params: urlParams }, ElicitResultSchema, options2);
+        return this.request({ method: "elicitation/create", params: urlParams }, ElicitResultSchema, options3);
       }
       case "form": {
         if (!this._clientCapabilities?.elicitation?.form) {
           throw new Error("Client does not support form elicitation.");
         }
         const formParams = params.mode === "form" ? params : { ...params, mode: "form" };
-        const result = await this.request({ method: "elicitation/create", params: formParams }, ElicitResultSchema, options2);
+        const result = await this.request({ method: "elicitation/create", params: formParams }, ElicitResultSchema, options3);
         if (result.action === "accept" && result.content && formParams.requestedSchema) {
           try {
             const validator = this._jsonSchemaValidator.getValidator(formParams.requestedSchema);
@@ -52350,7 +52351,7 @@ var Server = class extends Protocol {
    * @param options Optional notification options. Useful when the completion notification should be related to a prior request.
    * @returns A function that emits the completion notification when awaited.
    */
-  createElicitationCompletionNotifier(elicitationId, options2) {
+  createElicitationCompletionNotifier(elicitationId, options3) {
     if (!this._clientCapabilities?.elicitation?.url) {
       throw new Error("Client does not support URL elicitation (required for notifications/elicitation/complete)");
     }
@@ -52359,10 +52360,10 @@ var Server = class extends Protocol {
       params: {
         elicitationId
       }
-    }, options2);
+    }, options3);
   }
-  async listRoots(params, options2) {
-    return this.request({ method: "roots/list", params }, ListRootsResultSchema, options2);
+  async listRoots(params, options3) {
+    return this.request({ method: "roots/list", params }, ListRootsResultSchema, options3);
   }
   /**
    * Sends a logging message to the client, if connected.
@@ -52522,7 +52523,7 @@ function resolveMaxToolInputElements(value) {
   return value;
 }
 var McpServer = class {
-  constructor(serverInfo, options2) {
+  constructor(serverInfo, options3) {
     this._registeredResources = {};
     this._registeredResourceTemplates = {};
     this._registeredTools = {};
@@ -52531,8 +52532,8 @@ var McpServer = class {
     this._completionHandlerInitialized = false;
     this._resourceHandlersInitialized = false;
     this._promptHandlersInitialized = false;
-    this.server = new Server(serverInfo, options2);
-    this._maxToolInputElements = resolveMaxToolInputElements(options2?.maxToolInputElements);
+    this.server = new Server(serverInfo, options3);
+    this._maxToolInputElements = resolveMaxToolInputElements(options3?.maxToolInputElements);
   }
   /**
    * Access experimental features.
@@ -53322,8 +53323,8 @@ var import_node_process = __toESM(require("node:process"), 1);
 // node_modules/.pnpm/@modelcontextprotocol+sdk@1.32.1_zod@4.6.7/node_modules/@modelcontextprotocol/sdk/dist/esm/shared/stdio.js
 var STDIO_DEFAULT_MAX_BUFFER_SIZE = 10 * 1024 * 1024;
 var ReadBuffer = class {
-  constructor(options2) {
-    this._maxBufferSize = options2?.maxBufferSize ?? STDIO_DEFAULT_MAX_BUFFER_SIZE;
+  constructor(options3) {
+    this._maxBufferSize = options3?.maxBufferSize ?? STDIO_DEFAULT_MAX_BUFFER_SIZE;
   }
   append(chunk) {
     const newSize = (this._buffer?.length ?? 0) + chunk.length;
@@ -53358,7 +53359,7 @@ function serializeMessage(message) {
 
 // node_modules/.pnpm/@modelcontextprotocol+sdk@1.32.1_zod@4.6.7/node_modules/@modelcontextprotocol/sdk/dist/esm/server/stdio.js
 var StdioServerTransport = class {
-  constructor(_stdin = import_node_process.default.stdin, _stdout = import_node_process.default.stdout, options2) {
+  constructor(_stdin = import_node_process.default.stdin, _stdout = import_node_process.default.stdout, options3) {
     this._stdin = _stdin;
     this._stdout = _stdout;
     this._started = false;
@@ -53375,7 +53376,7 @@ var StdioServerTransport = class {
     this._onerror = (error62) => {
       this.onerror?.(error62);
     };
-    this._readBuffer = new ReadBuffer({ maxBufferSize: options2?.maxBufferSize });
+    this._readBuffer = new ReadBuffer({ maxBufferSize: options3?.maxBufferSize });
   }
   /**
    * Starts listening for messages on stdin.
@@ -53424,8 +53425,8 @@ var StdioServerTransport = class {
 };
 
 // src/server/index.ts
-var import_node_fs19 = require("node:fs");
-var import_node_path32 = __toESM(require("node:path"), 1);
+var import_node_fs20 = require("node:fs");
+var import_node_path33 = __toESM(require("node:path"), 1);
 var import_node_http = __toESM(require("node:http"), 1);
 var import_node_crypto18 = require("node:crypto");
 
@@ -53547,10 +53548,10 @@ async function manifest(root, taskId) {
     throw error62;
   }
 }
-async function deliveryForTask(root, task, origin = "") {
+async function deliveryForTask(root, task, origin2 = "") {
   const m = await manifest(root, task.id);
   if (!m) return;
-  return { id: m.id, kind: "original-vue", previewUrl: `${origin}/deliveries/${task.id}/index.html`, specVersion: m.specVersion, stale: m.specVersion !== task.specVersion || m.briefHash !== briefHash(task.brief), languages: m.languages, pages: m.pages, createdAt: m.createdAt, coreCommit: m.coreCommit, controlledData: true };
+  return { id: m.id, kind: "original-vue", previewUrl: `${origin2}/deliveries/${task.id}/index.html`, specVersion: m.specVersion, stale: m.specVersion !== task.specVersion || m.briefHash !== briefHash(task.brief), languages: m.languages, pages: m.pages, createdAt: m.createdAt, coreCommit: m.coreCommit, controlledData: true };
 }
 async function deliveryFile(root, taskId, file2) {
   if (!/^[a-f\d-]{36}$/i.test(taskId) || !file2 || file2.split("/").some((part) => !part || part === "." || part === "..") || !/^[a-zA-Z\d_./-]+$/.test(file2)) return;
@@ -53719,10 +53720,10 @@ function previewCounts(job) {
   return { readyCount, totalCount: cells.length, ...readyCount && job ? { readyVersion: job.specVersion } : {} };
 }
 var ProductionStore = class {
-  constructor(root, task, origin = "") {
+  constructor(root, task, origin2 = "") {
     this.root = root;
     this.task = task;
-    this.origin = origin;
+    this.origin = origin2;
   }
   root;
   task;
@@ -53925,7 +53926,7 @@ var ProductionStore = class {
       }
     });
   }
-  startEdit(id, fid, run3) {
+  startEdit(id, fid, run4) {
     return this.mutate(id, async (job) => {
       const task = await this.task(job.taskId), note2 = task.feedback.find((f) => f.id === fid);
       if (!note2 || note2.specVersion !== job.specVersion || isFixedSupport(note2.selection.page)) throw Error("\u8BF7\u9009\u62E9\u5F53\u524D\u9700\u6C42\u7684\u53EF\u4FEE\u6539\u753B\u9762");
@@ -53939,7 +53940,7 @@ var ProductionStore = class {
       const duplicate = task.feedback.some((other) => other.id !== fid && other.text.trim() === note2.text.trim() && edits[other.id] && (edits[other.id].keys ?? [edits[other.id].key]).some((k) => keys3.includes(k)) && ["queued", "sent", "working"].includes(edits[other.id].status));
       if (duplicate) throw Error("\u76F8\u540C\u610F\u89C1\u6B63\u5728\u5904\u7406\u4E2D\uFF0C\u8BF7\u52FF\u91CD\u590D\u53D1\u9001");
       delete edits[fid];
-      edits[fid] = { key: key2, keys: keys3, run: run3, status: "queued", started: Date.now() };
+      edits[fid] = { key: key2, keys: keys3, run: run4, status: "queued", started: Date.now() };
     });
   }
   // The production lock is shared by the web server and the plugin.
@@ -54007,16 +54008,16 @@ var ProductionStore = class {
       return { waiting: true, item: { id: job.id, fid, run: edit.run } };
     });
   }
-  releaseEdit(id, fid, run3) {
+  releaseEdit(id, fid, run4) {
     return this.mutate(id, (job) => {
       const edit = job.edits?.[fid];
-      if (edit?.run === run3) delete edit.owner;
+      if (edit?.run === run4) delete edit.owner;
     });
   }
-  failEdit(id, fid, run3, reason) {
+  failEdit(id, fid, run4, reason) {
     return this.mutate(id, (job) => {
       const edit = job.edits?.[fid];
-      if (!edit || edit.run !== run3 || !["sent", "working"].includes(edit.status)) return;
+      if (!edit || edit.run !== run4 || !["sent", "working"].includes(edit.status)) return;
       this.rejectEdit(job, fid, reason);
     });
   }
@@ -54049,8 +54050,8 @@ var ProductionStore = class {
     return this.mutate(id, async (job) => {
       if (!job.claimedAt) throw new Error("\u8BF7\u5148\u9886\u53D6\u5236\u4F5C\u4EFB\u52A1");
       if (job.cells.some((c) => c.status === "ready")) throw new Error("\u5DF2\u6709\u5B8C\u6210\u9875\u9762\uFF0C\u4FEE\u6539\u6574\u4F53\u8BBE\u8BA1\u8BF7\u542F\u52A8\u65B0\u7684\u5236\u4F5C\u6279\u6B21");
-      const { board_path, ...notes } = plan;
-      job.designPlan = { ...notes, board: await this.saveProof(id, image), recordedAt: (/* @__PURE__ */ new Date()).toISOString() };
+      const { board_path, ...notes2 } = plan;
+      job.designPlan = { ...notes2, board: await this.saveProof(id, image), recordedAt: (/* @__PURE__ */ new Date()).toISOString() };
     });
   }
   async proof(id, file2) {
@@ -54064,8 +54065,8 @@ var ProductionStore = class {
   }
   guardEdit(job, key2) {
     const edit = Object.values(job.edits || {}).find((e) => (e.keys ?? [e.key]).includes(key2) && ["working", "sent"].includes(e.status));
-    const run3 = process.env.STUDIO_EDIT_RUN;
-    if ((run3 || edit?.owner) && (!edit || edit.run !== run3 || !edit.claimed)) throw Error("\u5F53\u524D\u9875\u9762\u7531\u5176\u4ED6\u4FEE\u6539\u4EFB\u52A1\u5904\u7406\u6216\u5C1A\u672A\u9886\u53D6");
+    const run4 = process.env.STUDIO_EDIT_RUN;
+    if ((run4 || edit?.owner) && (!edit || edit.run !== run4 || !edit.claimed)) throw Error("\u5F53\u524D\u9875\u9762\u7531\u5176\u4ED6\u4FEE\u6539\u4EFB\u52A1\u5904\u7406\u6216\u5C1A\u672A\u9886\u53D6");
   }
   report(id, key2, status, detail) {
     return this.mutate(id, (job) => {
@@ -54136,8 +54137,8 @@ var ProductionStore = class {
         const checked = visualReviewSchema.parse(visualReview);
         requireIllustrationReview(cell.page, checked.composition);
         const image = await readReviewImage(checked.screenshot);
-        const { screenshot, ...notes } = checked;
-        review = { ...notes, screenshot: await this.saveProof(id, image) };
+        const { screenshot, ...notes2 } = checked;
+        review = { ...notes2, screenshot: await this.saveProof(id, image) };
       }
       const task = await this.task(job.taskId);
       const snapshot = cell.page === "ec" ? null : await uiSource(task.brief.domain).catch(() => null);
@@ -54246,9 +54247,9 @@ async function history(root, task) {
   if (!uuid3.test(task.id)) throw new Error("\u4EFB\u52A1 ID \u65E0\u6548");
   const { checked } = checkedPaths(root);
   const groups = /* @__PURE__ */ new Map();
-  function group(version3) {
-    if (!groups.has(version3)) groups.set(version3, { ids: [], row: { version: version3, batches: 0, legacy: false, ready: 0, total: 0 } });
-    return groups.get(version3);
+  function group(version4) {
+    if (!groups.has(version4)) groups.set(version4, { ids: [], row: { version: version4, batches: 0, legacy: false, ready: 0, total: 0 } });
+    return groups.get(version4);
   }
   const older = (v) => Number.isSafeInteger(v) && v > 0 && v < task.specVersion;
   const ids = await optional2(import_node_fs13.promises.readdir(await checked("production"))) || [];
@@ -54280,11 +54281,11 @@ async function history(root, task) {
   }
   return groups;
 }
-async function listVersions(store, task, version3) {
+async function listVersions(store, task, version4) {
   const groups = await history(store.root, task);
   const rows = [...groups.values()].map((item2) => item2.row).sort((a, b) => b.version - a.version);
-  if (version3 === void 0) return { rows };
-  const item = groups.get(version3);
+  if (version4 === void 0) return { rows };
+  const item = groups.get(version4);
   if (!item?.row.ready) throw new Error("\u8BE5\u7248\u672C\u6CA1\u6709\u53EF\u7528\u7684\u9884\u89C8\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u7248\u672C\u83DC\u5355");
   if (!item.best) return { rows, preview: null };
   const job = item.best;
@@ -54301,8 +54302,8 @@ async function removeHistory(root, task, action, commit) {
   const targets = [];
   const pointer = await checked("production-task", task.id);
   const active2 = (await optional2(import_node_fs13.promises.readFile(pointer, "utf8")))?.trim();
-  for (const version3 of selected) {
-    const item = groups.get(version3);
+  for (const version4 of selected) {
+    const item = groups.get(version4);
     for (const id of item.ids) targets.push(await checked("production", id));
     if (item.row.legacy) targets.push(await checked("deliveries", task.id));
     if (active2 && item.ids.includes(active2)) targets.push(pointer);
@@ -54559,10 +54560,10 @@ var TaskStore = class {
       previousProduction: selected ? previous.get(selected.id) || null : null
     };
   }
-  async versions(id, version3) {
+  async versions(id, version4) {
     const task = await this.get(id);
     if (task.id !== id) throw new StudioError("\u4EFB\u52A1 ID \u4E0D\u5339\u914D");
-    return { revision: task.revision, ...await listVersions(this.production(), task, version3) };
+    return { revision: task.revision, ...await listVersions(this.production(), task, version4) };
   }
   async changeVersion(id, revision2, action) {
     return this.lock(async () => {
@@ -54873,7 +54874,7 @@ async function loader(root, t, action, proof) {
   const repo = await findRepo("loader");
   if (!repo) throw Error("\u672A\u627E\u5230 Loader\uFF0C\u8BF7\u5148\u5728\u5DE5\u4F5C\u53F0\u914D\u7F6E\u5DE5\u4F5C\u73AF\u5883");
   const config2 = business();
-  const origin = "git@" + config2.gitHost + ":" + config2.loader + ".git";
+  const origin2 = "git@" + config2.gitHost + ":" + config2.loader + ".git";
   if (prior && !prior.generic) {
     if (action !== "build" || prior.commit || !/^l[0-9]+$/.test(prior.id) || prior.domain !== t.brief.domain || prior.fingerprint !== await fingerprint(dir, prior.id)) throw Error("\u65E7\u7248 Loader \u5DF2\u63D0\u4EA4\u6216\u6709\u672C\u5730\u6539\u52A8\uFF0C\u8BF7\u91CD\u65B0\u786E\u8BA4\u9700\u6C42\u540E\u5236\u4F5C");
     const id2 = prior.id;
@@ -54903,22 +54904,22 @@ async function loader(root, t, action, proof) {
     await import_promises2.default.mkdir(parent, { recursive: true });
     const tmp = await import_promises2.default.mkdtemp(import_node_path19.default.join(parent, "build-"));
     try {
-      const git3 = (...a) => run2(tmp, "git", a, repo);
-      if (await run2(repo, "git", ["remote", "get-url", "origin"], repo) !== origin) throw Error("Loader \u4ED3\u5E93\u5730\u5740\u4E0D\u5339\u914D");
-      await git3("clone", "--quiet", "--no-local", "--single-branch", "--branch", "master", import_node_path19.default.resolve(repo), ".");
-      await git3("remote", "set-url", "origin", origin);
-      await git3("fetch", "origin", "master");
-      await git3("checkout", "-B", "master", "FETCH_HEAD");
+      const git4 = (...a) => run2(tmp, "git", a, repo);
+      if (await run2(repo, "git", ["remote", "get-url", "origin"], repo) !== origin2) throw Error("Loader \u4ED3\u5E93\u5730\u5740\u4E0D\u5339\u914D");
+      await git4("clone", "--quiet", "--no-local", "--single-branch", "--branch", "master", import_node_path19.default.resolve(repo), ".");
+      await git4("remote", "set-url", "origin", origin2);
+      await git4("fetch", "origin", "master");
+      await git4("checkout", "-B", "master", "FETCH_HEAD");
       const previous = import_node_path19.default.dirname(dir);
       const versions = (await import_promises2.default.readdir(previous).catch(() => [])).map(Number).filter((n) => n < t.specVersion && n > 0).sort((a, b) => b - a);
       let reuse = "";
-      for (const version3 of versions) {
-        const old = await read(import_node_path19.default.join(previous, String(version3)));
+      for (const version4 of versions) {
+        const old = await read(import_node_path19.default.join(previous, String(version4)));
         if (!old || old.domain !== t.brief.domain || !/^l\d+$/.test(old.id)) continue;
         const exists = await import_promises2.default.stat(import_node_path19.default.join(tmp, "src", old.id)).then(() => true, () => false);
         if (!exists && !old.commit) reuse = old.id;
         if (exists && old.commit) {
-          const changed = await git3("diff", "--name-only", old.commit, "HEAD", "--", "src/" + old.id);
+          const changed = await git4("diff", "--name-only", old.commit, "HEAD", "--", "src/" + old.id);
           if (changed) throw Error("\u7EBF\u4E0A Loader \u5DF2\u7531\u5176\u4ED6\u4EBA\u4FEE\u6539\uFF0C\u8BF7\u5148\u6838\u5BF9");
           reuse = old.id;
         }
@@ -54957,9 +54958,9 @@ async function loader(root, t, action, proof) {
   if (!prior || !/^l[0-9]+$/.test(prior.id) || prior.domain !== t.brief.domain || !proof || proof !== prior.fingerprint || proof !== await fingerprint(dir, prior.id)) throw Error("\u9A8C\u6536\u5185\u5BB9\u5DF2\u53D8\u5316\uFF0C\u505C\u6B62\u53D1\u5E03");
   if (action !== "publish" && !(action === "verify" && prior.sent)) throw Error("\u5C1A\u672A\u63A8\u9001\u53D1\u5E03\u6807\u7B7E");
   if (prior.url) return { result: prior };
-  const git2 = (...a) => run2(dir, "git", a, repo);
+  const git3 = (...a) => run2(dir, "git", a, repo);
   const id = prior.id;
-  if (!/^l\d+$/.test(id) || await git2("remote", "get-url", "--push", "origin") !== origin) throw Error("\u53D1\u5E03\u76EE\u6807\u5F02\u5E38");
+  if (!/^l\d+$/.test(id) || await git3("remote", "get-url", "--push", "origin") !== origin2) throw Error("\u53D1\u5E03\u76EE\u6807\u5F02\u5E38");
   const phase = async (message) => {
     prior.phase = message;
     await save2(dir, prior);
@@ -54968,40 +54969,40 @@ async function loader(root, t, action, proof) {
   const master = "refs/heads/master";
   if (!prior.sent) {
     await phase("1/3 \u6838\u5BF9\u6E90\u7801\u4E0E master");
-    if (await git2("remote", "get-url", "origin") !== origin || await git2("symbolic-ref", "HEAD") !== master) throw Error("\u4ED3\u5E93\u6216\u5206\u652F\u4E0D\u5339\u914D");
-    const remote2 = (await git2("ls-remote", "origin", master)).split(/\s/)[0];
+    if (await git3("remote", "get-url", "origin") !== origin2 || await git3("symbolic-ref", "HEAD") !== master) throw Error("\u4ED3\u5E93\u6216\u5206\u652F\u4E0D\u5339\u914D");
+    const remote2 = (await git3("ls-remote", "origin", master)).split(/\s/)[0];
     if (!/^[0-9a-f]{40}$/.test(remote2)) throw Error("\u65E0\u6CD5\u6838\u5BF9 master");
     if (!prior.commit) {
-      if (remote2 !== await git2("rev-parse", "HEAD")) throw Error("master \u5DF2\u53D8\u5316\uFF0C\u8BF7\u66F4\u65B0\u8349\u7A3F\u540E\u91CD\u65B0\u9A8C\u6536");
-      await git2("add", "--", ...paths);
-      const staged = await git2("diff", "--cached", "--name-only");
+      if (remote2 !== await git3("rev-parse", "HEAD")) throw Error("master \u5DF2\u53D8\u5316\uFF0C\u8BF7\u66F4\u65B0\u8349\u7A3F\u540E\u91CD\u65B0\u9A8C\u6536");
+      await git3("add", "--", ...paths);
+      const staged = await git3("diff", "--cached", "--name-only");
       if (staged.split("\n").some((p) => p && !paths.includes(p))) throw Error("\u5B58\u5728\u8303\u56F4\u5916\u6682\u5B58\u6587\u4EF6");
-      if (staged) await git2("commit", "-m", "Loader " + id, "--", ...paths);
-      prior.commit = await git2("rev-parse", "HEAD");
+      if (staged) await git3("commit", "-m", "Loader " + id, "--", ...paths);
+      prior.commit = await git3("rev-parse", "HEAD");
       await save2(dir, prior);
     }
     const commit = prior.commit;
-    if (commit !== await git2("rev-parse", "HEAD") || await git2("diff", "--name-only", "HEAD", "--", "package.json", ...paths) || proof !== await fingerprint(dir, id)) throw Error("\u9A8C\u6536\u5185\u5BB9\u5DF2\u53D8\u5316");
+    if (commit !== await git3("rev-parse", "HEAD") || await git3("diff", "--name-only", "HEAD", "--", "package.json", ...paths) || proof !== await fingerprint(dir, id)) throw Error("\u9A8C\u6536\u5185\u5BB9\u5DF2\u53D8\u5316");
     if (remote2 !== commit) {
-      if (remote2 !== await git2("rev-parse", "HEAD^") || (await git2("diff", "--name-only", remote2, commit)).split("\n").some((p) => !paths.includes(p))) throw Error("\u8FDC\u7AEF\u5DF2\u53D8\u5316\uFF0C\u8BF7\u6838\u5BF9 master");
-      await git2("push", "origin", commit + ":" + master);
+      if (remote2 !== await git3("rev-parse", "HEAD^") || (await git3("diff", "--name-only", remote2, commit)).split("\n").some((p) => !paths.includes(p))) throw Error("\u8FDC\u7AEF\u5DF2\u53D8\u5316\uFF0C\u8BF7\u6838\u5BF9 master");
+      await git3("push", "origin", commit + ":" + master);
     }
-    if (!(await git2("ls-remote", "origin", master)).startsWith(commit + "	")) throw Error("master \u63D0\u4EA4\u672A\u786E\u8BA4");
+    if (!(await git3("ls-remote", "origin", master)).startsWith(commit + "	")) throw Error("master \u63D0\u4EA4\u672A\u786E\u8BA4");
     await phase("2/3 \u5DF2\u63D0\u4EA4\uFF0C\u51C6\u5907\u89E6\u53D1 Jenkins");
     const tag = prior.tag || "release-" + new Date(Date.now() + 288e5).toISOString().replace(/\D/g, "").slice(2, 12);
     if (!/^release-\d{10}$/.test(tag)) throw Error("\u53D1\u5E03\u6807\u7B7E\u683C\u5F0F\u9519\u8BEF");
     const ref = "refs/tags/" + tag;
-    const lookup2 = () => git2("ls-remote", "origin", ref, ref + "^{}");
+    const lookup2 = () => git3("ls-remote", "origin", ref, ref + "^{}");
     const existing = await lookup2();
     if (!prior.tag) {
-      if (existing || await git2("tag", "--list", tag)) throw Error("\u5F53\u524D\u5206\u949F\u7684\u53D1\u5E03\u6807\u7B7E\u5DF2\u4F7F\u7528\uFF0C\u8BF7\u4E0B\u4E00\u5206\u949F\u91CD\u8BD5");
-      await git2("tag", "-a", tag, "-m", "--dir " + id, commit);
+      if (existing || await git3("tag", "--list", tag)) throw Error("\u5F53\u524D\u5206\u949F\u7684\u53D1\u5E03\u6807\u7B7E\u5DF2\u4F7F\u7528\uFF0C\u8BF7\u4E0B\u4E00\u5206\u949F\u91CD\u8BD5");
+      await git3("tag", "-a", tag, "-m", "--dir " + id, commit);
       prior.tag = tag;
       await save2(dir, prior);
     }
-    const object3 = await git2("rev-parse", ref);
-    if (await git2("rev-parse", ref + "^{}") !== commit || await git2("tag", "-l", tag, "--format=%(contents)") !== "--dir " + id) throw Error("\u53D1\u5E03\u6807\u7B7E\u4E0E\u9A8C\u6536\u5185\u5BB9\u4E0D\u7B26");
-    if (!existing) await git2("push", "origin", ref + ":" + ref);
+    const object3 = await git3("rev-parse", ref);
+    if (await git3("rev-parse", ref + "^{}") !== commit || await git3("tag", "-l", tag, "--format=%(contents)") !== "--dir " + id) throw Error("\u53D1\u5E03\u6807\u7B7E\u4E0E\u9A8C\u6536\u5185\u5BB9\u4E0D\u7B26");
+    if (!existing) await git3("push", "origin", ref + ":" + ref);
     const refs = (existing || await lookup2()).split("\n");
     if (!refs.includes(object3 + "	" + ref) || !refs.includes(commit + "	" + ref + "^{}")) throw Error("\u8FDC\u7AEF\u6807\u7B7E\u4E0D\u5339\u914D\uFF0C\u5DF2\u505C\u6B62\u53D1\u5E03");
     prior.sent = true;
@@ -55126,6 +55127,7 @@ var { launchChecks: launchChecks5, verifyPage: verifyPage2 } = (init_verify_brow
 var uiKeys = (task) => task.brief.languages.flatMap((lang) => pagesFor("ui").filter((p) => !isFixedSupport(p)).flatMap((p) => [false, true].map((exa) => cellKey(p, lang, exa))));
 var location = (store, id) => import_node_path21.default.join(store.root, "tasks", id, "ui-verification.json");
 var active = /* @__PURE__ */ new Map();
+var verificationBusy = () => active.size > 0;
 var isRunning = (r) => r.status === "building" || r.status === "checking";
 async function save3(file2, r) {
   const tmp = file2 + "." + (0, import_node_crypto13.randomUUID)();
@@ -55146,10 +55148,10 @@ async function verification(store, task) {
 function verified(r, keys3) {
   return !!r.build && r.status === "passed" && keys3.length > 0 && keys3.length === r.pages.length && keys3.every((key2, i) => r.pages[i].key === key2 && r.pages[i].status === "passed");
 }
-async function startCheck(store, id, version3, core, retry) {
+async function startCheck(store, id, version4, core, retry) {
   return store.withUiRelease(async () => {
     const task = await store.get(id);
-    if (!task.confirmedAt || task.specVersion !== version3 || task.brief.mode === "ec") throw Error("\u8BF7\u5148\u786E\u8BA4\u5F53\u524D UI \u9700\u6C42");
+    if (!task.confirmedAt || task.specVersion !== version4 || task.brief.mode === "ec") throw Error("\u8BF7\u5148\u786E\u8BA4\u5F53\u524D UI \u9700\u6C42");
     if (!core) throw Error("\u8BF7\u5148\u8FDE\u63A5\u672C\u5730 core");
     const file2 = location(store, id);
     const prior = await verification(store, task);
@@ -55162,7 +55164,7 @@ async function startCheck(store, id, version3, core, retry) {
       throw Error("\u5F53\u524D\u8BB0\u5F55\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u6838\u9A8C\u5168\u90E8\u9875\u9762");
     const r = {
       id: (0, import_node_crypto13.randomUUID)(),
-      version: version3,
+      version: version4,
       source: source.digest,
       batch,
       at: (/* @__PURE__ */ new Date()).toISOString(),
@@ -55177,7 +55179,7 @@ async function startCheck(store, id, version3, core, retry) {
       if (disk.id !== r.id) throw Error("\u5DF2\u88AB\u65B0\u7684\u6838\u9A8C\u66FF\u6362");
       await save3(file2, r);
     }
-    async function run3() {
+    async function run4() {
       const bundle = await buildCandidate(core, source.files);
       r.build = bundle.digest;
       if (retry && prior?.build === r.build) r.pages = r.pages.map((p) => p.key === retry ? p : prior.pages.find((a) => a.key === p.key) ?? p);
@@ -55201,11 +55203,11 @@ async function startCheck(store, id, version3, core, retry) {
         });
       }
       const latest = await store.get(id);
-      if (latest.specVersion !== version3 || !latest.confirmedAt || ((await store.production().forTask(latest))?.id || "") !== batch || (await uiSource(task.brief.domain, core)).digest !== r.source) throw Error("\u6838\u9A8C\u8FC7\u7A0B\u4E2D\u9700\u6C42\u6216\u6E90\u7801\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6838\u9A8C");
+      if (latest.specVersion !== version4 || !latest.confirmedAt || ((await store.production().forTask(latest))?.id || "") !== batch || (await uiSource(task.brief.domain, core)).digest !== r.source) throw Error("\u6838\u9A8C\u8FC7\u7A0B\u4E2D\u9700\u6C42\u6216\u6E90\u7801\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6838\u9A8C");
       r.status = r.pages.every((p) => p.status === "passed") ? "passed" : "failed";
       await persist();
     }
-    void run3().catch(async (error62) => {
+    void run4().catch(async (error62) => {
       r.status = "failed";
       r.error = error62.message || "\u6838\u9A8C\u5931\u8D25";
       await persist().catch(() => {
@@ -55217,9 +55219,9 @@ async function startCheck(store, id, version3, core, retry) {
 
 // src/server/ui-release.ts
 var describe3 = (e) => e instanceof Error ? e.message : "\u68C0\u67E5\u5931\u8D25";
-async function uiRelease(store, id, version3, core, action) {
+async function uiRelease(store, id, version4, core, action) {
   const task = await store.get(id);
-  if (task.specVersion !== version3 || task.brief.mode === "ec") throw Error("\u5F53\u524D\u9700\u6C42\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u53D1\u5E03\u68C0\u67E5");
+  if (task.specVersion !== version4 || task.brief.mode === "ec") throw Error("\u5F53\u524D\u9700\u6C42\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00\u53D1\u5E03\u68C0\u67E5");
   const job = await store.production().forTask(task);
   const { gitHost, group } = business();
   const target = group + "/domain-ui/" + brand(task.brief.domain);
@@ -55287,7 +55289,7 @@ async function uiRelease(store, id, version3, core, action) {
     if (action) throw Error(state.rows.find((r) => !r.ok)?.detail || "\u53D1\u5E03\u6761\u4EF6\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5");
     return state;
   }
-  const snapshot = hash(JSON.stringify([id, version3, passed ? [report.id, report.build, report.batch] : current2?.id, proofs, source.digest, url2]));
+  const snapshot = hash(JSON.stringify([id, version4, passed ? [report.id, report.build, report.batch] : current2?.id, proofs, source.digest, url2]));
   const fingerprint2 = hash(JSON.stringify([snapshot, base, author, state.remove]));
   state.fingerprint = fingerprint2;
   state.published = last?.fingerprint === snapshot && last.commit === base;
@@ -55307,9 +55309,9 @@ async function uiRelease(store, id, version3, core, action) {
     const guard2 = async () => {
       if ((await uiSource(task.brief.domain, core)).digest !== source.digest) throw Error("\u6E90\u7801\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u9A8C\u6536");
     };
-    const commit = await pushSnapshot(source, url2, base, author, "UI " + task.brief.domain + " v" + version3 + " \xB7 " + snapshot.slice(0, 10), guard2, state.remove);
+    const commit = await pushSnapshot(source, url2, base, author, "UI " + task.brief.domain + " v" + version4 + " \xB7 " + snapshot.slice(0, 10), guard2, state.remove);
     action.progress?.("\u6B63\u5728\u4FDD\u5B58\u63D0\u4EA4\u8BB0\u5F55");
-    state.last = { version: version3, commit, repo, at: (/* @__PURE__ */ new Date()).toISOString(), fingerprint: snapshot, files: state.files };
+    state.last = { version: version4, commit, repo, at: (/* @__PURE__ */ new Date()).toISOString(), fingerprint: snapshot, files: state.files };
     const remote3 = state.rows.find((r) => r.label === "\u76EE\u6807 GitLab \u4ED3\u5E93");
     if (remote3) remote3.detail = "main \xB7 " + commit.slice(0, 8);
     book.history.unshift(state.last);
@@ -55357,9 +55359,9 @@ function checkImports(files2, tree) {
     if (!/\.(vue|[jt]s|scss|css)$/.test(file2)) continue;
     for (const [, ref] of bytes.toString().matchAll(/(?:from\s*|import\s*(?:\(\s*)?|url\(\s*)['"](@\/[^'"?#]+)['"]/g)) {
       const key2 = ref.replace(/^@\//, "src/");
-      const options2 = ["", ".js", ".ts", ".vue", "/index.js", "/index.vue"].map((ext) => key2 + ext);
-      if (options2.some((p) => paths.has(p))) continue;
-      const correct = tree.find((p) => options2.some((o) => o.toLowerCase() === p.toLowerCase()));
+      const options3 = ["", ".js", ".ts", ".vue", "/index.js", "/index.vue"].map((ext) => key2 + ext);
+      if (options3.some((p) => paths.has(p))) continue;
+      const correct = tree.find((p) => options3.some((o) => o.toLowerCase() === p.toLowerCase()));
       throw Error("\u516C\u5171\u4F9D\u8D56\u68C0\u67E5\u5931\u8D25 \xB7 " + file2 + " \u5F15\u7528\u4E86 " + ref + (correct ? "\uFF0C\u8BF7\u6539\u4E3A " + correct.replace(/^src\//, "@/") : "\uFF0C\u8FDC\u7AEF core \u7F3A\u5C11\u8BE5\u6587\u4EF6"));
     }
   }
@@ -55424,21 +55426,21 @@ async function verifyEc(core, name, src) {
       p.setDefaultTimeout(9e3);
       const errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
-      const origin = "http://127.0.0.1:41239";
+      const origin2 = "http://127.0.0.1:41239";
       await p.context().route("**/*", async (r) => {
         const url2 = r.request().url();
-        if (url2 === origin + "/") return r.fulfill({ contentType: "text/html", body: html2 });
-        if (url2.startsWith(origin + "/tml/") && /^\/tml\/[\w./-]+\.(webp|ttf|woff2?)$/.test(new URL(url2).pathname)) {
+        if (url2 === origin2 + "/") return r.fulfill({ contentType: "text/html", body: html2 });
+        if (url2.startsWith(origin2 + "/tml/") && /^\/tml\/[\w./-]+\.(webp|ttf|woff2?)$/.test(new URL(url2).pathname)) {
           const asset = new URL(url2).pathname.slice(5);
           const file2 = import_node_path24.default.join(root, "dist", asset);
           return r.fulfill({ path: await fs22.stat(file2).then(() => file2, () => import_node_path24.default.join(root, "dist/tml", asset)) });
         }
-        if (url2 === origin + "/.js?v=" || url2.startsWith(origin + "/tml/js/hdec.min.js")) return r.fulfill({ contentType: "text/javascript", body: testSdk });
+        if (url2 === origin2 + "/.js?v=" || url2.startsWith(origin2 + "/tml/js/hdec.min.js")) return r.fulfill({ contentType: "text/javascript", body: testSdk });
         if (url2 === data.ec.img || url2 === data.icon) return r.fulfill({ contentType: "image/webp", body: [...src.files].find(([s]) => s.endsWith(".webp"))?.[1] || Buffer.from("UklGRiIAAABXRUJQVlA4IBYAAAAwAQCdASoBAAEADsD+JaQAA3AAAAAA", "base64") });
         return r.abort();
       });
       try {
-        await p.goto(ecPreviewUrl(origin, data));
+        await p.goto(ecPreviewUrl(origin2, data));
         const img = p.locator("img").filter({ visible: true });
         await p.waitForFunction((url2) => Array.from(document.images).some((i) => i.src === url2 && i.naturalWidth > 0), data.ec.img);
         const product = p.locator('img[src="' + data.ec.img + '"]').first();
@@ -55534,22 +55536,22 @@ async function checkDeployment(name, tag, startedAt) {
   if (!/^ec[A-Za-z0-9_-]+$/.test(name) || !/^release-\d{10}$/.test(tag) || !Number.isFinite(started))
     return unknown2("\u53D1\u5E03\u8BB0\u5F55\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5\u3002");
   const waiting = () => Date.now() - started > waitLimit ? unknown2("\u7B49\u5F85\u4E0A\u7EBF\u786E\u8BA4\u8D85\u65F6\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5\u3002") : { status: "waiting", detail: "\u90E8\u7F72\u5DF2\u89E6\u53D1\uFF0C\u6B63\u5728\u7B49\u5F85\u672C\u6B21\u4E0A\u7EBF\u7ED3\u679C\u3002" };
-  let origin, service;
+  let origin2, service;
   try {
-    origin = endpoint(process.env.DOMAIN_STUDIO_EC_ORIGIN, true);
+    origin2 = endpoint(process.env.DOMAIN_STUDIO_EC_ORIGIN, true);
     service = endpoint(process.env.DOMAIN_STUDIO_EC_RESULT_URL);
   } catch {
     return unknown2("\u4E0A\u7EBF\u6838\u9A8C\u5730\u5740\u914D\u7F6E\u6709\u8BEF\uFF0C\u8BF7\u8054\u7CFB\u7BA1\u7406\u5458\u3002");
   }
-  if (!origin && !service) return unknown2("\u5DF2\u89E6\u53D1\u90E8\u7F72\uFF0C\u6682\u672A\u914D\u7F6E\u4E0A\u7EBF\u6838\u9A8C\u5730\u5740\u3002");
-  const page = origin && new URL("/tml/" + name + ".html", origin);
-  const options2 = { signal: AbortSignal.timeout(5e3), redirect: "error", cache: "no-store", credentials: "omit" };
+  if (!origin2 && !service) return unknown2("\u5DF2\u89E6\u53D1\u90E8\u7F72\uFF0C\u6682\u672A\u914D\u7F6E\u4E0A\u7EBF\u6838\u9A8C\u5730\u5740\u3002");
+  const page = origin2 && new URL("/tml/" + name + ".html", origin2);
+  const options3 = { signal: AbortSignal.timeout(5e3), redirect: "error", cache: "no-store", credentials: "omit" };
   let confirmed = false;
   try {
     if (service) {
       service.searchParams.set("name", name);
       service.searchParams.set("tag", tag);
-      const res = await fetch(service, { ...options2, headers: { Accept: "application/json" } });
+      const res = await fetch(service, { ...options3, headers: { Accept: "application/json" } });
       if (res.status !== 200) {
         await res.body?.cancel();
         if (res.status === 202 || res.status === 404) return waiting();
@@ -55571,7 +55573,7 @@ async function checkDeployment(name, tag, startedAt) {
       confirmed = true;
     }
     if (page) {
-      const res = await fetch(page, { ...options2, method: "HEAD" });
+      const res = await fetch(page, { ...options3, method: "HEAD" });
       if (res.status === 404 || res.status === 202) return waiting();
       if (res.status !== 200 || !/^text\/html\b/i.test(res.headers.get("content-type") || ""))
         return unknown2("\u6682\u65F6\u65E0\u6CD5\u786E\u8BA4\u7EBF\u4E0A\u9875\u9762\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5\u3002");
@@ -55609,9 +55611,9 @@ async function onlineTemplate(store, id) {
   const name = item.name || (task.brief.domain.toLowerCase() === "playbebop.com" ? "ecPlayBebop" : local);
   return { name, tag: item.deployment?.tag };
 }
-async function ecRelease(store, id, version3, core, action) {
+async function ecRelease(store, id, version4, core, action) {
   const task = await store.get(id);
-  if (!task.confirmedAt || task.specVersion !== version3 || task.brief.mode === "ui") throw Error("\u8BF7\u5148\u786E\u8BA4\u5F53\u524D EC \u9700\u6C42");
+  if (!task.confirmedAt || task.specVersion !== version4 || task.brief.mode === "ui") throw Error("\u8BF7\u5148\u786E\u8BA4\u5F53\u524D EC \u9700\u6C42");
   const local = ecTemplate(brand(task.brief.domain));
   const { gitHost, group } = business();
   const ssh = "git@" + gitHost + ":" + group + "/";
@@ -55641,7 +55643,7 @@ async function ecRelease(store, id, version3, core, action) {
   const base = remote2?.base;
   const name = remote2?.remoteName || local;
   const src = stageConfig(source, local, name);
-  const snapshot = hash(JSON.stringify([id, version3, repo, src.digest]));
+  const snapshot = hash(JSON.stringify([id, version4, repo, src.digest]));
   const proof = hash(snapshot + source.coreRevision);
   const firstImport = !!remote2?.firstImport;
   if (remote2?.conflict && !firstImport) issue2 = remote2.conflict;
@@ -55651,7 +55653,7 @@ async function ecRelease(store, id, version3, core, action) {
   const guard2 = async () => {
     const latest = await store.get(id);
     const live = await candidate(core, local);
-    if (live.coreRevision !== source.coreRevision || live.digest !== source.digest || latest.specVersion !== version3 || !latest.confirmedAt)
+    if (live.coreRevision !== source.coreRevision || live.digest !== source.digest || latest.specVersion !== version4 || !latest.confirmedAt)
       throw Error("\u6E90\u7801\u6216\u9700\u6C42\u5DF2\u6539\u53D8\uFF0C\u8BF7\u91CD\u65B0\u6838\u9A8C");
   };
   const deployment = current2?.deployment;
@@ -55714,7 +55716,7 @@ async function ecRelease(store, id, version3, core, action) {
         action.progress?.("\u6B63\u5728\u6838\u5B9E\u4E0A\u7EBF\u7ED3\u679C");
       }
     }
-    return ecRelease(store, id, version3, core);
+    return ecRelease(store, id, version4, core);
   }
   return {
     name,
@@ -55757,7 +55759,7 @@ function releaseManager(store) {
     return job;
   }
   function start(args, core, consent, retry) {
-    const { task_id: id, version: version3, kind } = args;
+    const { task_id: id, version: version4, kind } = args;
     const handle = key(args);
     const old = jobs2.get(handle);
     if (old?.running) return old;
@@ -55766,11 +55768,11 @@ function releaseManager(store) {
     const progress = (stage) => {
       job.stage = stage;
     };
-    async function run3() {
+    async function run4() {
       if (!consent) {
         progress("\u6B63\u5728\u672C\u673A\u68C0\u67E5\u548C\u538B\u7F29\u56FE\u7247");
         const task = await store.get(id);
-        if (task.specVersion !== version3) throw Error("\u9700\u6C42\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5");
+        if (task.specVersion !== version4) throw Error("\u9700\u6C42\u5DF2\u66F4\u65B0\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5");
         if (!core) throw Error("\u8BF7\u5148\u8FDE\u63A5\u672C\u673A core");
         const active2 = await store.production().forTask(task);
         if (active2 && !active2.stale && !active2.cancelledAt && active2.cells.some((c) => c.status === "working" && kind === "ec" === (c.page === "ec")))
@@ -55779,21 +55781,21 @@ function releaseManager(store) {
       } else job.images = old?.images;
       if (consent) {
         await store.withUiRelease(async () => {
-          if (kind === "ui") job.ui = await uiRelease(store, id, version3, core, { ...consent, confirmation: "publish-ui", progress });
-          else job.ec = await ecRelease(store, id, version3, core, { ...consent, confirmation: "publish-ec", progress });
+          if (kind === "ui") job.ui = await uiRelease(store, id, version4, core, { ...consent, confirmation: "publish-ui", progress });
+          else job.ec = await ecRelease(store, id, version4, core, { ...consent, confirmation: "publish-ec", progress });
         });
       } else if (kind === "ec") {
-        const check2 = job.ec = await ecRelease(store, id, version3, core);
+        const check2 = job.ec = await ecRelease(store, id, version4, core);
         if (!check2.verified) {
           progress("\u6B63\u5728\u6784\u5EFA EC\uFF0C\u68C0\u67E5\u4EA7\u54C1\u56FE\u548C\u6309\u94AE");
-          job.ec = await store.withUiRelease(() => ecRelease(store, id, version3, core, { confirmation: "verify", fingerprint: check2.fingerprint }));
+          job.ec = await store.withUiRelease(() => ecRelease(store, id, version4, core, { confirmation: "verify", fingerprint: check2.fingerprint }));
         }
       } else {
-        const check2 = job.ui = await uiRelease(store, id, version3, core);
+        const check2 = job.ui = await uiRelease(store, id, version4, core);
         const ready = check2.rows.find((row) => row.label === "\u6784\u5EFA\u4E0E\u6D4F\u89C8\u5668\u6838\u9A8C")?.ok;
         const source = check2.rows.find((row) => row.label === "\u672C\u5730 Vue \u6E90\u7801");
         if (check2.files.length && (!ready || !source?.ok || retry)) {
-          let report = await startCheck(store, id, version3, core, retry);
+          let report = await startCheck(store, id, version4, core, retry);
           while (report.status === "building" || report.status === "checking") {
             job.ui.verification = report;
             progress(report.status === "building" ? "\u6B63\u5728\u6784\u5EFA\u57DF\u540D UI" : "\u6B63\u5728\u6838\u9A8C\u9875\u9762 " + report.pages.filter((p) => p.status === "passed").length + " / " + report.pages.length);
@@ -55802,16 +55804,16 @@ function releaseManager(store) {
             if (!next || next.id !== report.id) throw Error("\u9700\u6C42\u6216\u68C0\u67E5\u4EFB\u52A1\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u8BD5");
             report = next;
           }
-          job.ui = await uiRelease(store, id, version3, core);
+          job.ui = await uiRelease(store, id, version4, core);
         }
       }
     }
-    void run3().catch(async (e) => {
+    void run4().catch(async (e) => {
       job.error = e instanceof Error ? e.message : "\u68C0\u67E5\u672A\u5B8C\u6210";
       if (consent) {
         try {
-          if (kind === "ec") job.ec = await ecRelease(store, id, version3, core);
-          else job.ui = await uiRelease(store, id, version3, core);
+          if (kind === "ec") job.ec = await ecRelease(store, id, version4, core);
+          else job.ui = await uiRelease(store, id, version4, core);
         } catch {
         }
       }
@@ -55823,11 +55825,11 @@ function releaseManager(store) {
     });
     return job;
   }
-  return { start, read: read2 };
+  return { start, read: read2, busy: () => [...jobs2.values()].some((job) => job.running) };
 }
 
 // src/server/tools.ts
-var import_node_path31 = __toESM(require("node:path"), 1);
+var import_node_path32 = __toESM(require("node:path"), 1);
 
 // src/server/core-runtime.ts
 var import_promises4 = require("node:fs/promises");
@@ -55854,6 +55856,9 @@ var CoreRuntimeManager = class {
   previewOrigin;
   ec;
   sessions = /* @__PURE__ */ new Map();
+  busy() {
+    return [...this.sessions.values()].some(({ info }) => info.status === "starting" || info.status === "running");
+  }
   async get(task) {
     const session = this.sessions.get(task.id);
     if (session?.info.specVersion === task.specVersion) {
@@ -55957,7 +55962,7 @@ var CoreRuntimeManager = class {
     });
     session.child = child;
     try {
-      const origin = await new Promise((resolve, reject) => {
+      const origin2 = await new Promise((resolve, reject) => {
         let log = "", settled = false;
         const finish = (error62, value) => {
           if (settled) return;
@@ -55981,20 +55986,20 @@ var CoreRuntimeManager = class {
           if (session.info.status !== "stopped") session.info = { ...session.info, status: "failed", error: `core \u8FDB\u7A0B\u5DF2\u9000\u51FA (${code})` };
         });
       });
-      const response = await fetch(origin, { signal: AbortSignal.timeout(1e4) });
+      const response = await fetch(origin2, { signal: AbortSignal.timeout(1e4) });
       const html2 = await response.text();
       let entry2 = html2;
       for (const match of html2.matchAll(/src="(\/index\.html\?html-proxy[^"<>]+)"/g)) {
-        const module2 = await fetch(new URL(match[1].replace(/&amp;/g, "&"), origin), { signal: AbortSignal.timeout(1e4) });
+        const module2 = await fetch(new URL(match[1].replace(/&amp;/g, "&"), origin2), { signal: AbortSignal.timeout(1e4) });
         if (module2.ok) entry2 += await module2.text();
       }
       if (!response.ok || !entry2.includes(`/src/views/${prepared.template}/main.js`)) throw new Error(`core \u5165\u53E3\u6838\u9A8C\u5931\u8D25 (${response.status})\uFF0C\u672A\u8FDE\u63A5\u5176\u4ED6\u672C\u5730\u670D\u52A1`);
       if (this.ec) {
-        const sdk = await fetch(origin + "/normal/tml/js/hdec.js", { signal: AbortSignal.timeout(1e4) });
+        const sdk = await fetch(origin2 + "/normal/tml/js/hdec.js", { signal: AbortSignal.timeout(1e4) });
         if (!entry2.includes("/normal/tml/js/hdec.js") || !sdk.ok || !(await sdk.text()).includes("domain-studio-core")) throw new Error("EC \u9884\u89C8\u70B9\u51FB\u4FDD\u62A4\u672A\u5C31\u7EEA");
       }
-      await session.release?.share(origin, task.id, task.specVersion, session.info.domainUI);
-      session.info = { ...session.info, status: "running", origin, ...this.ec ? { ecUrl: ecPreviewUrl(origin) } : {}, previewUrl: `${this.previewOrigin()}/${this.ec ? "ec-runtime" : "core-runtime"}/${task.id}/index.html` };
+      await session.release?.share(origin2, task.id, task.specVersion, session.info.domainUI);
+      session.info = { ...session.info, status: "running", origin: origin2, ...this.ec ? { ecUrl: ecPreviewUrl(origin2) } : {}, previewUrl: `${this.previewOrigin()}/${this.ec ? "ec-runtime" : "core-runtime"}/${task.id}/index.html` };
       return session.info;
     } catch (error62) {
       await this.kill(child);
@@ -56036,18 +56041,36 @@ var CoreRuntimeManager = class {
     await this.exclusive(() => Promise.all([...this.sessions.keys()].map((id) => this.stopSession(id))));
   }
 };
-function coreFrame(origin, search, ec = false) {
-  if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw new Error("core \u5730\u5740\u65E0\u6548");
+function coreFrame(origin2, search, ec = false) {
+  if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(origin2)) throw new Error("core \u5730\u5740\u65E0\u6548");
   const params = new URLSearchParams();
   for (const key2 of ["page", "lan", "exa", "hidePrizes", "sample"]) if (search.has(key2)) params.set(key2, search.get(key2).slice(0, 80));
   if (!ec) params.set("sample", params.get("page") === "prizes" && params.get("sample") === "0" ? "0" : "1");
-  const source = ec ? ecPreviewUrl(origin) : `${origin}/#?${params.toString()}`;
+  const source = ec ? ecPreviewUrl(origin2) : `${origin2}/#?${params.toString()}`;
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body,iframe{margin:0;border:0;width:100%;height:100%;overflow:hidden}#error{padding:20px;font:14px/1.6 sans-serif;color:#a43737}</style></head><body><iframe title="core \u57DF\u540D ${ec ? "EC" : "UI"}" src="${source.replace(/&/g, "&amp;").replace(/"/g, "&quot;")}" allow="clipboard-write"></iframe><script>
 const frame=document.querySelector('iframe');let timer=setTimeout(()=>{document.body.dataset.failed='true';const p=document.createElement('p');p.id='error';p.textContent='core \u9875\u9762\u672A\u5B8C\u6210 SDK \u521D\u59CB\u5316\uFF0C\u8BF7\u68C0\u67E5\u672C\u5730\u670D\u52A1\u548C\u7F51\u7EDC\u540E\u91CD\u8BD5\u3002';frame.hidden=true;document.body.append(p);parent.postMessage({type:'domain-studio-core',status:'failed',message:p.textContent},'*');},35000);
-addEventListener('message',event=>{if(event.source!==frame.contentWindow||event.origin!==${JSON.stringify(origin)}||event.data?.type!=='domain-studio-core')return;if(['ready','failed','service-error'].includes(event.data.status))clearTimeout(timer);parent.postMessage(event.data,'*');});
+addEventListener('message',event=>{if(event.source!==frame.contentWindow||event.origin!==${JSON.stringify(origin2)}||event.data?.type!=='domain-studio-core')return;if(['ready','failed','service-error'].includes(event.data.status))clearTimeout(timer);parent.postMessage(event.data,'*');});
 frame.addEventListener('error',()=>{clearTimeout(timer);parent.postMessage({type:'domain-studio-core',status:'failed',message:'core \u9875\u9762\u52A0\u8F7D\u5931\u8D25'},'*');});
 </script></body></html>`;
 }
+
+// src/server/plugin-update.ts
+var import_node_child_process10 = require("node:child_process");
+var import_node_util7 = require("node:util");
+var import_node_fs19 = require("node:fs");
+var import_node_os13 = __toESM(require("node:os"), 1);
+var import_node_path31 = __toESM(require("node:path"), 1);
+
+// release.json
+var version3 = "0.3.1";
+var notes = [
+  "\u5DE5\u4F5C\u53F0\u5DE6\u4E0B\u89D2\u65B0\u589E\u7248\u672C\u5165\u53E3\uFF0C\u6253\u5F00\u65F6\u81EA\u52A8\u68C0\u67E5\u66F4\u65B0\u3002",
+  "\u652F\u6301\u67E5\u770B\u66F4\u65B0\u5185\u5BB9\u3001\u7A0D\u540E\u5904\u7406\u548C\u4E00\u952E\u66F4\u65B0\uFF0C\u5931\u8D25\u540E\u53EF\u91CD\u8BD5\u3002",
+  "\u66F4\u65B0\u524D\u68C0\u67E5\u6B63\u5728\u8FDB\u884C\u7684\u5DE5\u4F5C\uFF0C\u5B8C\u6210\u540E\u6838\u5BF9\u5DF2\u5B89\u88C5\u7248\u672C\u3002"
+];
+
+// src/shared/plugin-update.ts
+var STUDIO_VERSION = version3;
 
 // src/server/environment.ts
 var import_node_fs18 = require("node:fs");
@@ -56127,8 +56150,8 @@ async function installTool(root, spec) {
   }
   throw Error("\u672A\u627E\u5230 npm\uFF0C\u8BF7\u5B89\u88C5\u542B npm \u7684 Node.js 22.12+\uFF0C\u91CD\u542F Codex \u540E\u91CD\u8BD5");
 }
-async function findManager(version3) {
-  const managed = tools("pnpm-" + version3);
+async function findManager(version4) {
+  const managed2 = tools("pnpm-" + version4);
   const candidates = /* @__PURE__ */ new Set();
   const binary = "@pnpm/exe." + process.platform + "-" + process.arch + "/" + native;
   function fromPackage(dir) {
@@ -56136,9 +56159,9 @@ async function findManager(version3) {
     candidates.add(import_node_path28.default.join(dir, "node_modules/pnpm", native));
     candidates.add(import_node_path28.default.join(dir, "node_modules/pnpm/bin/pnpm.cjs"));
   }
-  fromPackage(managed);
+  fromPackage(managed2);
   for (const dir of searchDirs()) {
-    fromPackage(import_node_path28.default.join(dir, ".tools/pnpm", version3));
+    fromPackage(import_node_path28.default.join(dir, ".tools/pnpm", version4));
     fromPackage(dir);
     candidates.add(import_node_path28.default.join(dir, native));
   }
@@ -56147,19 +56170,19 @@ async function findManager(version3) {
     if (!found[i]) continue;
     try {
       const actual = await execute(file2, ["--version"], import_node_os10.default.homedir(), 8e3);
-      if (actual === version3) return { file: file2, version: version3 };
+      if (actual === version4) return { file: file2, version: version4 };
     } catch {
     }
   }
 }
-async function manager(version3, install) {
-  const present = await findManager(version3);
+async function manager(version4, install) {
+  const present = await findManager(version4);
   if (present) return present;
-  if (!install) throw Error("\u7F3A\u5C11 pnpm " + version3 + "\uFF0C\u70B9\u51FB\u914D\u7F6E\u4EE5\u5B89\u88C5\u5230\u5F53\u524D\u7528\u6237\u7684\u5DE5\u4F5C\u53F0\u76EE\u5F55");
-  await installTool(tools("pnpm-" + version3), "pnpm@" + version3);
-  const installed = await findManager(version3);
-  if (!installed) throw Error("pnpm " + version3 + " \u542F\u52A8\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5 Node.js \u7248\u672C\u548C\u7CFB\u7EDF\u67B6\u6784");
-  return installed;
+  if (!install) throw Error("\u7F3A\u5C11 pnpm " + version4 + "\uFF0C\u70B9\u51FB\u914D\u7F6E\u4EE5\u5B89\u88C5\u5230\u5F53\u524D\u7528\u6237\u7684\u5DE5\u4F5C\u53F0\u76EE\u5F55");
+  await installTool(tools("pnpm-" + version4), "pnpm@" + version4);
+  const installed2 = await findManager(version4);
+  if (!installed2) throw Error("pnpm " + version4 + " \u542F\u52A8\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5 Node.js \u7248\u672C\u548C\u7CFB\u7EDF\u67B6\u6784");
+  return installed2;
 }
 async function ensurePnpm(install) {
   const result = await manager(defaultPnpm, install);
@@ -56170,16 +56193,16 @@ async function ensureDependencies(root, install, kind) {
   if (!import_node_path28.default.isAbsolute(root)) throw Error("\u8BF7\u5148\u8FDE\u63A5\u9879\u76EE\u4ED3\u5E93");
   const label = kind === "core" ? "Core" : "Loader";
   const modules = import_node_path28.default.join(root, "node_modules");
-  let manifest2;
+  let manifest3;
   try {
-    manifest2 = JSON.parse(await text2(import_node_path28.default.join(root, "package.json")));
+    manifest3 = JSON.parse(await text2(import_node_path28.default.join(root, "package.json")));
   } catch {
     throw Error(label + " \u65E0\u6CD5\u8BFB\u53D6 package.json\uFF0C\u8BF7\u6838\u5BF9\u4ED3\u5E93\u6216\u6062\u590D\u9879\u76EE\u6E05\u5355");
   }
-  const pin = /^pnpm@((?:10|11|12)\.\d+\.\d+)(?:\+sha\d+\.[a-f\d]+)?$/.exec(manifest2?.packageManager);
+  const pin = /^pnpm@((?:10|11|12)\.\d+\.\d+)(?:\+sha\d+\.[a-f\d]+)?$/.exec(manifest3?.packageManager);
   const lock = projectLock(await text2(import_node_path28.default.join(root, "pnpm-lock.yaml")));
   if (!pin || !lock) throw Error(label + " \u7F3A\u5C11\u9501\u6587\u4EF6\u6216\u56FA\u5B9A\u7684 pnpm \u7248\u672C\uFF0C\u8BF7\u68C0\u67E5\u4ED3\u5E93\u5206\u652F");
-  const packages = Object.keys({ ...manifest2.dependencies, ...manifest2.devDependencies });
+  const packages = Object.keys({ ...manifest3.dependencies, ...manifest3.devDependencies });
   const expected = kind === "core" ? ["vite", "vue", "@vitejs/plugin-vue"] : ["html-minifier-terser", "jsdom"];
   if (expected.some((name) => !packages.includes(name)) || packages.some((name) => !/^(@[\w.-]+\/)?[\w-][\w.-]*$/.test(name)))
     throw Error(label + " \u7684\u4F9D\u8D56\u6E05\u5355\u5F02\u5E38\uFF0C\u8BF7\u6838\u5BF9\u4ED3\u5E93");
@@ -56221,13 +56244,13 @@ async function ensureBrowser(install) {
   restoreTools();
   if (await browserWorks()) return "\u9A8C\u8BC1\u6D4F\u89C8\u5668\u5DF2\u901A\u8FC7\u672C\u5730\u9875\u9762\u6D4B\u8BD5";
   if (!install) throw Error("\u6D4F\u89C8\u5668\u6216 Playwright \u4E0D\u53EF\u7528\uFF0C\u70B9\u51FB\u914D\u7F6E\u81EA\u52A8\u4FEE\u590D");
-  const dir = browserDir(), cli = import_node_path28.default.join(dir, "node_modules/playwright-core/cli.js");
-  if (!await isFile(cli)) {
+  const dir = browserDir(), cli2 = import_node_path28.default.join(dir, "node_modules/playwright-core/cli.js");
+  if (!await isFile(cli2)) {
     await installTool(dir, "playwright-core@" + playwright);
     if (await browserWorks()) return "\u5DF2\u5B89\u88C5 Playwright \u5E76\u590D\u7528\u73B0\u6709\u6D4F\u89C8\u5668";
   }
   try {
-    await execute(cli, ["install", "chromium", "--only-shell"], dir, 42e4);
+    await execute(cli2, ["install", "chromium", "--only-shell"], dir, 42e4);
   } catch {
     throw Error("Chromium \u4E0B\u8F7D\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u7F51\u7EDC\uFF0C\u6216\u5B89\u88C5 Chrome / Edge \u540E\u91CD\u8BD5");
   }
@@ -56395,7 +56418,7 @@ function environmentManager(root) {
     } catch {
     }
   })();
-  async function run3(request2, selected, install) {
+  async function run4(request2, selected, install) {
     let config2;
     const paths = { core: "", loader: "" };
     const row = (key2) => state.steps[keys2.indexOf(key2)];
@@ -56494,25 +56517,184 @@ function environmentManager(root) {
       }
     } else keys2.forEach(include);
     state.running = true;
-    let release;
+    let release2;
     try {
-      if (install) release = await takeLock(root);
+      if (install) release2 = await takeLock(root);
     } catch (e) {
       state.running = false;
       throw e;
     }
     state.configPath = request2.configPath || void 0;
     for (const step of state.steps) if (selected.has(step.id)) Object.assign(step, { status: "pending", message: "" });
-    void run3(request2, selected, install).catch(() => {
+    void run4(request2, selected, install).catch(() => {
       const item = state.steps.find((s) => s.status === "running") || state.steps.find((s) => s.id === "config");
       item.status = "failed";
       item.message = "\u65E0\u6CD5\u4FDD\u5B58\u73AF\u5883\u8BB0\u5F55\uFF0C\u8BF7\u68C0\u67E5\u672C\u673A\u76EE\u5F55\u6743\u9650\u540E\u91CD\u8BD5";
     }).finally(async () => {
-      await release?.();
+      await release2?.();
       state.running = false;
     });
     return snapshot();
   };
+}
+
+// src/server/plugin-update.ts
+var market = "okspin-domain-studio";
+var origin = "https://github.com/xiaotanglol/okspin-domain-studio-marketplace.git";
+var home = import_node_path31.default.resolve(process.env.CODEX_HOME || import_node_path31.default.join(import_node_os13.default.homedir(), ".codex"));
+var cache = import_node_path31.default.join(home, "plugins", "cache", market, market);
+var stable = external_exports.string().regex(/^(0|[1-9]\d{0,6})\.(0|[1-9]\d{0,6})\.(0|[1-9]\d{0,6})$/);
+var manifest2 = external_exports.object({ name: external_exports.literal(market), version: stable });
+var release = manifest2.extend({ notes: external_exports.array(external_exports.string().trim().min(1).max(240)).min(1).max(12) });
+var run3 = (0, import_node_util7.promisify)(import_node_child_process10.execFile);
+var options2 = () => ({
+  cwd: import_node_os13.default.homedir(),
+  windowsHide: true,
+  maxBuffer: 128 * 1024,
+  timeout: 15e3,
+  env: { ...process.env, GIT_TERMINAL_PROMPT: "0", GCM_INTERACTIVE: "Never" }
+});
+var git2 = async (cwd, ...args) => (await run3("git", args, { ...options2(), cwd })).stdout.trim();
+function newer(a, b) {
+  const parts = stable.parse(a).split(".").map(Number), other = stable.parse(b).split(".").map(Number);
+  return (parts[0] - other[0] || parts[1] - other[1] || parts[2] - other[2]) > 0;
+}
+async function remoteRevision() {
+  const refs = await git2(import_node_os13.default.homedir(), "ls-remote", "--exit-code", origin, "HEAD", "refs/heads/main");
+  const hash4 = refs.match(/^([a-f0-9]{40})\s+refs\/heads\/main$/m)?.[1];
+  if (!hash4 || !refs.includes(hash4 + "	HEAD")) throw Error("Invalid marketplace branch");
+  return hash4;
+}
+async function readRelease(folder3, revision2) {
+  const file2 = async (name) => JSON.parse(await git2(folder3, "show", revision2 + ":plugin/" + name));
+  const info = manifest2.parse(await file2(".codex-plugin/plugin.json"));
+  if (!newer(info.version, STUDIO_VERSION)) return { ...info, notes, revision: revision2 };
+  const next = release.parse(await file2("release.json"));
+  if (next.version !== info.version) throw Error("Mismatched version");
+  return { ...next, revision: revision2 };
+}
+async function discover() {
+  const revision2 = await remoteRevision();
+  const snapshot = import_node_path31.default.join(home, ".tmp", "marketplaces", market);
+  if (await git2(snapshot, "rev-parse", "HEAD").catch(() => "") === revision2) return readRelease(snapshot, revision2);
+  const dir = await import_node_fs19.promises.mkdtemp(import_node_path31.default.join(import_node_os13.default.tmpdir(), "studio-check-"));
+  try {
+    await git2(dir, "init", "--bare", "--quiet");
+    await git2(dir, "fetch", "--depth=1", "--no-tags", "--quiet", origin, "refs/heads/main");
+    return await readRelease(dir, revision2);
+  } finally {
+    await import_node_fs19.promises.rm(dir, { recursive: true, force: true });
+  }
+}
+async function cli(action) {
+  const { file: file2, args } = codexCommand();
+  const command = [...args, "plugin", "marketplace", action, ...action === "upgrade" ? [market] : [], "--json"];
+  const result = await run3(file2, command, { ...options2(), timeout: action === "upgrade" ? 18e4 : 3e4 });
+  return JSON.parse(result.stdout);
+}
+async function official() {
+  const { marketplaces } = await cli("list");
+  const entry2 = marketplaces.find((m) => m.name === market);
+  const src = entry2?.marketplaceSource;
+  return src?.sourceType === "git" && [origin, origin.slice(0, -4)].includes(src.source) && (!src.refName || src.refName === "main");
+}
+async function installed(version4, revision2) {
+  if (revision2) {
+    const snapshot = import_node_path31.default.join(home, ".tmp", "marketplaces", market);
+    if (await git2(snapshot, "rev-parse", "HEAD") !== revision2) return false;
+  }
+  const base = import_node_path31.default.join(cache, stable.parse(version4));
+  const info = manifest2.parse(JSON.parse(await import_node_fs19.promises.readFile(import_node_path31.default.join(base, ".codex-plugin", "plugin.json"), "utf8")));
+  if (info.version !== version4) return false;
+  for (const file2 of ["dist/server.cjs", "dist/ui.html", "mcp.json"]) {
+    const stat5 = await import_node_fs19.promises.stat(import_node_path31.default.join(base, file2));
+    if (!stat5.isFile() || !stat5.size) return false;
+  }
+  return true;
+}
+var managed = import_node_path31.default.relative(import_node_path31.default.join(cache, STUDIO_VERSION, "dist"), __dirname) === "";
+var platform = {
+  discover,
+  official,
+  installed,
+  managed,
+  remoteRevision,
+  async upgrade() {
+    const result = await cli("upgrade");
+    if (!Array.isArray(result.errors) || result.errors.length) throw Error("Upgrade failed");
+  }
+};
+function pluginUpdater(root, busy, ops = platform) {
+  let latest;
+  let state = { current: STUDIO_VERSION, phase: "idle", progress: 0, notes, message: "", canInstall: false };
+  const set2 = (patch) => {
+    state = { ...state, ...patch };
+  };
+  const blocked = (message) => set2({ phase: "blocked", message, progress: 0, canInstall: false });
+  const failed = (message) => set2({ phase: "failed", message, progress: 0, canInstall: false });
+  const locked = () => state.phase === "restart" || state.phase === "updating" && state.progress >= 55;
+  async function check2() {
+    latest = void 0;
+    set2({ phase: "checking", latest: void 0, notes: [], message: "\u6B63\u5728\u68C0\u67E5 GitHub \u4E0A\u7684\u6700\u65B0\u7248\u672C", progress: 0, canInstall: false });
+    try {
+      latest = await ops.discover();
+      const available = newer(latest.version, STUDIO_VERSION);
+      set2({ latest: latest.version, notes: latest.notes, checkedAt: (/* @__PURE__ */ new Date()).toISOString() });
+      if (!available) return set2({ phase: "latest", message: latest.version === STUDIO_VERSION ? "" : "\u5F53\u524D\u8FD0\u884C\u7248\u672C\u9AD8\u4E8E GitHub \u6B63\u5F0F\u7248\u3002", progress: 100 });
+      if (!ops.managed) return set2({ phase: "available", message: "\u5F53\u524D\u5DE5\u4F5C\u53F0\u4ECE\u672C\u5730\u76EE\u5F55\u542F\u52A8\u3002\u8BF7\u5728 GitHub \u6B63\u5F0F\u7248\u63D2\u4EF6\u5185\u66F4\u65B0\u3002" });
+      if (!await ops.official().catch(() => false)) return blocked("\u65E0\u6CD5\u786E\u8BA4\u6B63\u5F0F\u63D2\u4EF6\u6765\u6E90\uFF0C\u8BF7\u68C0\u67E5 Codex CLI \u548C GitHub \u63D2\u4EF6\u5E02\u573A\u914D\u7F6E\u3002");
+      set2({ phase: "available", message: "", canInstall: true, progress: 0 });
+    } catch {
+      failed("\u672A\u80FD\u8BFB\u53D6\u66F4\u65B0\u4FE1\u606F\uFF0C\u8BF7\u68C0\u67E5 Git \u548C GitHub \u7F51\u7EDC\u8FDE\u63A5\u540E\u91CD\u8BD5\u3002");
+    }
+  }
+  async function install(target) {
+    set2({ phase: "updating", canInstall: false, message: "\u6B63\u5728\u68C0\u67E5\u5DE5\u4F5C\u53F0\u548C\u5B89\u88C5\u6765\u6E90", progress: 10 });
+    let unlock;
+    let oldDir;
+    try {
+      try {
+        unlock = await takeLock(root);
+      } catch {
+        return blocked("\u5DE5\u4F5C\u53F0\u6B63\u5728\u914D\u7F6E\u6216\u66F4\u65B0\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u5E76\u68C0\u67E5\u6570\u636E\u76EE\u5F55\u6743\u9650\u3002");
+      }
+      const reason = await busy();
+      if (reason) return blocked(reason);
+      if (!await ops.official()) return blocked("\u63D2\u4EF6\u6765\u6E90\u5DF2\u53D8\u5316\uFF0C\u8BF7\u6838\u5BF9 GitHub \u6B63\u5F0F\u5E02\u573A\u540E\u91CD\u8BD5\u3002");
+      if (!await ops.installed(STUDIO_VERSION)) return blocked("\u5B89\u88C5\u76EE\u5F55\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00 Codex\u3002");
+      set2({ message: "\u6B63\u5728\u6838\u5BF9\u672C\u6B21\u66F4\u65B0\u7248\u672C", progress: 30 });
+      if (target.revision !== await ops.remoteRevision()) return blocked("\u6700\u65B0\u7248\u672C\u4FE1\u606F\u5DF2\u53D8\u5316\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5\u540E\u518D\u786E\u8BA4\u66F4\u65B0\u3002");
+      const active2 = await busy();
+      if (active2) return blocked(active2);
+      if (import_node_path31.default.relative(import_node_path31.default.join(cache, STUDIO_VERSION), process.cwd()) === "") {
+        oldDir = process.cwd();
+        process.chdir(import_node_os13.default.homedir());
+      }
+      set2({ message: "\u6B63\u5728\u901A\u8FC7 Codex \u4E0B\u8F7D\u5E76\u5B89\u88C5\u63D2\u4EF6", progress: 55 });
+      await ops.upgrade();
+      set2({ message: "\u6B63\u5728\u6838\u5BF9\u5DF2\u5B89\u88C5\u7684\u7248\u672C\u548C\u6587\u4EF6", progress: 90 });
+      if (!await ops.installed(target.version, target.revision)) return failed("\u672A\u80FD\u6838\u5B9E\u65B0\u7248\u63D2\u4EF6\u6587\u4EF6\uFF0C\u8BF7\u91CD\u65B0\u6253\u5F00 Codex \u540E\u68C0\u67E5\u7248\u672C\u3002");
+      set2({ phase: "restart", progress: 100, message: "\u66F4\u65B0\u6210\u529F\uFF0C\u8BF7\u5B8C\u5168\u9000\u51FA\u5E76\u91CD\u65B0\u6253\u5F00 Codex \u4EE5\u4F7F\u7528\u65B0\u7248\u3002" });
+    } catch {
+      failed("\u66F4\u65B0\u672A\u5B8C\u6210\uFF0C\u8BF7\u68C0\u67E5 GitHub \u8FDE\u63A5\u3001\u76EE\u5F55\u6743\u9650\u53CA Codex CLI \u7248\u672C\u540E\u91CD\u8BD5\u3002");
+    } finally {
+      if (oldDir) {
+        try {
+          process.chdir(oldDir);
+        } catch {
+        }
+      }
+      await unlock?.();
+    }
+  }
+  async function request2(input2) {
+    if (!locked() && state.phase !== "updating" && state.phase !== "checking") {
+      if (input2.action === "check") void check2();
+      if (input2.action === "install" && state.phase === "available" && state.canInstall && latest && input2.version === latest.version) void install(latest);
+    }
+    return structuredClone(state);
+  }
+  return { request: request2, locked };
 }
 
 // src/shared/ec-online.ts
@@ -56543,9 +56725,9 @@ async function captureHomepage(store, task) {
   );
 }
 var revision = external_exports.number().int().positive();
-function define(shape, description, run3, appOnly = false, readOnly = false, destructive = false) {
+function define(shape, description, run4, appOnly = false, readOnly = false, destructive = false) {
   const schema2 = external_exports.object(shape).strict();
-  return { schema: schema2, shape, description, appOnly, readOnly, destructive, run: (input2) => run3(schema2.parse(input2)) };
+  return { schema: schema2, shape, description, appOnly, readOnly, destructive, run: (input2) => run4(schema2.parse(input2)) };
 }
 function studioTools(store, runtime = new CoreRuntimeManager(() => store.previewOrigin), ecRuntime = new CoreRuntimeManager(() => store.previewOrigin, true), workers = localWorkers(store)) {
   const payload = (task) => store.workspace(task);
@@ -56558,7 +56740,29 @@ function studioTools(store, runtime = new CoreRuntimeManager(() => store.preview
   const request2 = { task_id: idSchema, version: revision, kind: external_exports.enum(["ui", "ec"]) };
   const coreFor = async (i) => (await (i.kind === "ec" ? ecRuntime : runtime).get(await store.get(i.task_id))).corePath;
   const pageKey = external_exports.string().min(3).max(100);
-  return {
+  let writes = 0;
+  const busyNow = () => writes || workers.busy() || setupBusy() || verificationBusy() || releases.busy();
+  const updates = pluginUpdater(store.root, async () => {
+    if ((await environment({ action: "status" })).running || busyNow())
+      return "\u6B63\u5728\u5236\u4F5C\u3001\u6838\u9A8C\u3001\u914D\u7F6E\u6216\u53D1\u5E03\uFF0C\u8BF7\u7B49\u5DE5\u4F5C\u5B8C\u6210\u540E\u91CD\u8BD5\u3002";
+    if (runtime.busy() || ecRuntime.busy()) return "\u8BF7\u5148\u505C\u6B62\u6B63\u5728\u8FD0\u884C\u7684 UI \u548C EC \u9884\u89C8\uFF0C\u518D\u91CD\u8BD5\u66F4\u65B0\u3002";
+    for (const { id } of await store.list()) {
+      const job = await store.production().forTask(await store.get(id));
+      if (!job || job.cancelledAt || job.stale) continue;
+      if (job.cells.some((cell) => cell.status === "working" || cell.status === "waiting" && job.claimedAt && job.dispatch === "sent") || Object.values(job.edits || {}).some((edit) => ["queued", "sent", "working"].includes(edit.status)))
+        return "\u4ECD\u6709\u9875\u9762\u5728\u5236\u4F5C\u6216\u7B49\u5F85\u4FEE\u6539\uFF0C\u8BF7\u5B8C\u6210\u6216\u53D6\u6D88\u76F8\u5173\u4EFB\u52A1\u540E\u91CD\u8BD5\u3002";
+    }
+    if (busyNow() || runtime.busy() || ecRuntime.busy()) return "\u5DE5\u4F5C\u53F0\u6709\u65B0\u4EFB\u52A1\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002";
+  });
+  const tools2 = {
+    plugin_update: define(
+      { action: external_exports.enum(["check", "status", "install"]), version: external_exports.string().max(32).optional() },
+      "\u4EC5\u5DE5\u4F5C\u53F0\u53EF\u7528\u3002\u68C0\u67E5\u63D2\u4EF6\u7248\u672C\uFF0C\u4EC5\u5728\u7528\u6237\u70B9\u51FB\u7ACB\u5373\u66F4\u65B0\u540E\u5347\u7EA7\u6B63\u5F0F\u63D2\u4EF6\u3002",
+      updates.request,
+      true,
+      false,
+      true
+    ),
     studio_environment: define(
       { action: external_exports.enum(["status", "check", "setup", "retry"]), step: external_exports.string().max(40).optional(), configPath: external_exports.string().max(2048).optional() },
       "\u4EC5\u5DE5\u4F5C\u53F0\u53EF\u7528\u3002\u68C0\u6D4B\u6216\u914D\u7F6E\u672C\u673A\u5DE5\u5177\u3001\u5185\u90E8\u914D\u7F6E\u3001\u53EA\u8BFB\u8BBF\u95EE\u548C\u4F9D\u8D56\uFF0C\u4E0D\u63D0\u4EA4\u3001\u4E0D\u4E0A\u7EBF\u3002",
@@ -56656,7 +56860,7 @@ function studioTools(store, runtime = new CoreRuntimeManager(() => store.preview
     }, true),
     get_production: define({ task_id: idSchema }, "\u8BFB\u53D6\u5F53\u524D\u9700\u6C42\u3001\u5236\u4F5C\u6279\u6B21\u53CA\u6240\u6709\u9875\u9762/\u8BED\u8A00/\u7248\u672C\u7684\u5B9E\u9645\u72B6\u6001\u3002\u5305\u542B\u672C\u5730\u622A\u56FE\u8DEF\u5F84\u53CA\u5236\u4F5C\u89C4\u8303\u5165\u53E3\u3002", async (i) => {
       const task = await store.get(i.task_id);
-      return { ...await payload(task), productionContext: { workflow: import_node_path31.default.resolve(__dirname, "../skills/domain-studio/references/production.md"), referenceImages: task.assets.map((asset) => ({ id: asset.id, name: asset.name, homepage: asset.id === task.homepageAssetId, path: import_node_path31.default.join(store.root, "tasks", task.id, `${asset.id}.image`) })) } };
+      return { ...await payload(task), productionContext: { workflow: import_node_path32.default.resolve(__dirname, "../skills/domain-studio/references/production.md"), referenceImages: task.assets.map((asset) => ({ id: asset.id, name: asset.name, homepage: asset.id === task.homepageAssetId, path: import_node_path32.default.join(store.root, "tasks", task.id, `${asset.id}.image`) })) } };
     }, false, true),
     claim_production: define({ production_id: idSchema }, "Codex \u5B9E\u9645\u5F00\u59CB\u5904\u7406\u5236\u4F5C\u6279\u6B21\u65F6\u9886\u53D6\uFF0C\u4E0D\u80FD\u628A\u53D1\u9001\u6210\u529F\u5F53\u4F5C\u5F00\u59CB\u5236\u4F5C\u3002", async (i) => {
       await store.production().claim(i.production_id);
@@ -56711,12 +56915,27 @@ function studioTools(store, runtime = new CoreRuntimeManager(() => store.preview
       true
     )
   };
+  for (const [name, tool] of Object.entries(tools2)) {
+    if (name === "plugin_update" || tool.readOnly) continue;
+    const run4 = tool.run;
+    tool.run = async (input2) => {
+      if (name === "studio_environment" && input2?.action === "status") return run4(input2);
+      if (updates.locked()) throw new StudioError("\u63D2\u4EF6\u6B63\u5728\u66F4\u65B0\u6216\u7B49\u5F85\u91CD\u542F\uFF0C\u8BF7\u7A0D\u540E\u91CD\u65B0\u6253\u5F00 Codex\u3002");
+      writes++;
+      try {
+        return await run4(input2);
+      } finally {
+        writes--;
+      }
+    };
+  }
+  return tools2;
 }
 
 // src/server/index.ts
-var VERSION = "0.3.0";
 var RESOURCE = "ui://okspin-domain-studio/canvas";
-var html = () => import_node_fs19.promises.readFile(import_node_path32.default.join(__dirname, "ui.html"), "utf8");
+var currentHtml;
+var html = () => currentHtml ??= import_node_fs20.promises.readFile(import_node_path33.default.join(__dirname, "ui.html"), "utf8");
 var errorMessage = (error62) => error62 instanceof external_exports.ZodError ? error62.issues.map((i) => i.message).join("\uFF1B") : error62 instanceof Error ? error62.message : "\u64CD\u4F5C\u5931\u8D25";
 var snapshotSupportPath = "/studio-snapshot-support.js";
 var snapshotSupport = `
@@ -56740,14 +56959,14 @@ async function main() {
   await restoreEnvironment(store.root);
   const runtime = new CoreRuntimeManager(() => store.previewOrigin), ecRuntime = new CoreRuntimeManager(() => store.previewOrigin, true), workers = localWorkers(store), tools2 = studioTools(store, runtime, ecRuntime, workers);
   const webMode = process.argv.includes("--web");
-  const resumeFile = import_node_path32.default.join(store.root, "web-ui-preview.json");
+  const resumeFile = import_node_path33.default.join(store.root, "web-ui-preview.json");
   const remember = webMode && !process.argv.includes("--port");
   let remembered = "";
   async function savePreview(id) {
     remembered = id;
     const tmp = resumeFile + "." + (0, import_node_crypto18.randomBytes)(8).toString("hex");
-    await import_node_fs19.promises.writeFile(tmp, JSON.stringify({ id }), { flag: "wx" });
-    await import_node_fs19.promises.rename(tmp, resumeFile);
+    await import_node_fs20.promises.writeFile(tmp, JSON.stringify({ id }), { flag: "wx" });
+    await import_node_fs20.promises.rename(tmp, resumeFile);
   }
   const token = (0, import_node_crypto18.randomBytes)(24).toString("hex");
   const json2 = (res, status, value) => {
@@ -56766,10 +56985,10 @@ async function main() {
         if (m) {
           const task = await store.get(m[1]);
           if (!task.confirmedAt || !task.brief.loader || task.specVersion !== Number(m[2])) throw Error("\u9884\u89C8\u5DF2\u5931\u6548");
-          const dir = import_node_path32.default.join(store.root, "loaders", task.id, m[2]);
-          const { id } = JSON.parse(await require("node:fs/promises").readFile(import_node_path32.default.join(dir, "result.json"), "utf8"));
+          const dir = import_node_path33.default.join(store.root, "loaders", task.id, m[2]);
+          const { id } = JSON.parse(await require("node:fs/promises").readFile(import_node_path33.default.join(dir, "result.json"), "utf8"));
           if (!/^l[0-9]+$/.test(id)) throw Error("\u7F16\u53F7\u65E0\u6548");
-          const body = await require("node:fs/promises").readFile(import_node_path32.default.join(dir, "dist", id, "index.html"));
+          const body = await require("node:fs/promises").readFile(import_node_path33.default.join(dir, "dist", id, "index.html"));
           res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
           return res.end(body);
         }
@@ -56797,7 +57016,7 @@ async function main() {
         });
         return res.end((await html()).replace("<head>", `<head><meta name="studio-web-token" content="${token}">`));
       }
-      if (req.method === "GET" && url2.pathname === "/health") return json2(res, 200, { status: "ok", version: VERSION, prototype: true });
+      if (req.method === "GET" && url2.pathname === "/health") return json2(res, 200, { status: "ok", version: STUDIO_VERSION, prototype: true });
       if (req.method === "GET" && (url2.pathname.startsWith("/core-runtime/") || url2.pathname.startsWith("/ec-runtime/"))) {
         const ec = url2.pathname.startsWith("/ec-runtime/");
         const match = /^\/(?:core|ec)-runtime\/([a-f\d-]{36})\/index.html$/.exec(url2.pathname);
@@ -56868,13 +57087,13 @@ async function main() {
     service.once("error", reject);
     service.listen(n, "127.0.0.1", () => resolve("http://127.0.0.1:" + service.address().port));
   });
-  const origin = await listen(server, port).catch((error62) => {
+  const origin2 = await listen(server, port).catch((error62) => {
     if (!webMode || portIndex >= 0 || error62.code !== "EADDRINUSE") throw error62;
     console.warn("4318 \u5DF2\u5360\u7528\uFF0C\u4F7F\u7528\u5907\u7528\u7AEF\u53E3\uFF0C\u9879\u76EE\u76EE\u5F55\u4FDD\u6301\u4E0D\u53D8");
     return listen(server, 0);
   });
   try {
-    store.previewOrigin = webMode ? await listen(preview, 0) : origin;
+    store.previewOrigin = webMode ? await listen(preview, 0) : origin2;
   } catch (e) {
     server.close();
     throw e;
@@ -56895,7 +57114,7 @@ async function main() {
   if (!process.env.STUDIO_JOB_ID) workers.resume();
   if (remember) {
     try {
-      const { id } = JSON.parse(await import_node_fs19.promises.readFile(resumeFile, "utf8"));
+      const { id } = JSON.parse(await import_node_fs20.promises.readFile(resumeFile, "utf8"));
       if (id) {
         const task = await store.get(id);
         if ((await runtime.get(task)).sourceReady) {
@@ -56908,14 +57127,14 @@ async function main() {
     }
   }
   if (webMode) {
-    console.log(`Domain Studio: ${origin}/`);
+    console.log(`Domain Studio: ${origin2}/`);
     return;
   }
   server.unref();
   process.stdin.once("end", () => {
     void Promise.all([runtime.close(), ecRuntime.close()]).finally(() => server.close());
   });
-  const mcp = new McpServer({ name: "okspin-domain-studio", version: VERSION });
+  const mcp = new McpServer({ name: "okspin-domain-studio", version: STUDIO_VERSION });
   mcp.registerResource("canvas", RESOURCE, { mimeType: "text/html;profile=mcp-app" }, async () => ({ contents: [{
     uri: RESOURCE,
     mimeType: "text/html;profile=mcp-app",
@@ -56928,20 +57147,20 @@ async function main() {
     mcp.registerTool(name, {
       description: tool.description,
       inputSchema: tool.shape,
-      annotations: { readOnlyHint: tool.readOnly, destructiveHint: tool.destructive, openWorldHint: name === "studio_environment" || name === "confirm_domain_setup" || name.endsWith("_release") || name === "get_release_progress" },
+      annotations: { readOnlyHint: tool.readOnly, destructiveHint: tool.destructive, openWorldHint: name === "plugin_update" || name === "studio_environment" || name === "confirm_domain_setup" || name.endsWith("_release") || name === "get_release_progress" },
       _meta: { ui: { ...name === "open_canvas" ? { resourceUri: RESOURCE } : {}, visibility: tool.appOnly ? ["app"] : ["app", "model"] } }
     }, async (input2) => {
       try {
         const args = input2;
         if (batch && (name === "get_production" ? args.task_id !== process.env.STUDIO_TASK_ID : args.production_id !== batch)) throw Error("\u4EFB\u52A1\u4E0D\u5339\u914D");
-        const run3 = process.env.STUDIO_EDIT_RUN;
-        if (batch && run3 && name !== "get_production") {
+        const run4 = process.env.STUDIO_EDIT_RUN;
+        if (batch && run4 && name !== "get_production") {
           const job = await store.production().read(batch);
-          const edit = Object.values(job.edits || {}).find((e) => e.run === run3);
+          const edit = Object.values(job.edits || {}).find((e) => e.run === run4);
           if (!edit || !["working", "sent"].includes(edit.status) || name === "record_design_plan" || name !== "claim_production" && !(edit.keys ?? [edit.key]).includes(String(args.key))) throw Error("\u4EC5\u5141\u8BB8\u4FEE\u6539\u9009\u4E2D\u9875\u9762");
         }
         const result = await tool.run(input2);
-        if (batch) return { content: [{ type: "text", text: JSON.stringify(jobReply(name, result, batch, run3, args.key)) }] };
+        if (batch) return { content: [{ type: "text", text: JSON.stringify(jobReply(name, result, batch, run4, args.key)) }] };
         return { content: [{ type: "text", text: name === "read_image" ? "\u56FE\u7247\u5DF2\u8BFB\u53D6" : JSON.stringify(result) }], structuredContent: result };
       } catch (error62) {
         return { isError: true, content: [{ type: "text", text: errorMessage(error62) }] };
