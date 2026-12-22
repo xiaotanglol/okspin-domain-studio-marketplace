@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "okspin-domain-studio",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Domain UI, EC and Loader design workspace with guided setup.",
   "extensions": { "com.openai": { "interface": {
     "displayName": "OKSpin Domain Studio",
