@@ -1,11 +1,17 @@
 {
   "name": "okspin-domain-studio",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Domain UI, EC and Loader design workspace with guided setup.",
-  "mcpServers": "./mcp.json", "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "skills": "./skills/",
   "interface": {
-    "displayName": "OKSpin Domain Studio", "shortDescription": "域名 UI 与 EC 制作工作台",
-    "logo": "./assets/icon.svg", "composerIcon": "./assets/icon.svg",
-    "capabilities": ["Interactive"], "defaultPrompt": "打开域名制作画布。"
+    "displayName": "OKSpin Domain Studio",
+    "shortDescription": "域名 UI 与 EC 制作工作台",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg",
+    "capabilities": [
+      "Interactive"
+    ],
+    "defaultPrompt": "打开域名制作画布。"
   }
 }
